@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e7ecf3">
+<meta name="apple-mobile-web-app-title" content="备考">
+<meta name="application-name" content="备考">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b6ea8'/%3E%3Cstop offset='1' stop-color='%234a5f96'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 60h80M50 90h80M50 120h50'/%3E%3C/g%3E%3Ccircle cx='128' cy='122' r='20' fill='%23fff'/%3E%3Cpath d='M119 122l7 7 12-14' fill='none' stroke='%233b6ea8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b6ea8'/%3E%3Cstop offset='1' stop-color='%234a5f96'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 60h80M50 90h80M50 120h50'/%3E%3C/g%3E%3Ccircle cx='128' cy='122' r='20' fill='%23fff'/%3E%3Cpath d='M119 122l7 7 12-14' fill='none' stroke='%233b6ea8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>备考 · 学习计划</title>
+<style>
+:root{
+  --bg:#e7ecf3; --bg2:#eef2f8; --card:#f7f9fc; --card2:#e4eaf3;
+  --line:rgba(61,84,120,.13); --line2:rgba(61,84,120,.22);
+  --txt:#2b3a52; --txt2:#5b6b85; --txt3:#8b99ae;
+  --accent:#3b6ea8; --ok:#2f8f68; --warn:#b8791f; --danger:#c05046;
+  --shadow:0 3px 14px rgba(61,84,120,.10);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:linear-gradient(180deg,#dfe6f0 0%,#e8edf4 45%,#ebeff6 100%);
+  background-attachment:fixed;
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.55; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:15px}
+
+/* ---------- 布局 ---------- */
+#app{max-width:640px;margin:0 auto;min-height:100vh;position:relative}
+.page{display:none;padding:0 16px calc(90px + var(--safe-b))}
+.page.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 顶部 ---------- */
+.hd{
+  position:sticky;top:0;z-index:40;margin:0 -16px 14px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 13px;
+  background:linear-gradient(160deg,rgba(238,242,248,.95),rgba(229,235,244,.93));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hd h1{font-size:19px;font-weight:700;letter-spacing:.3px;color:#22304a}
+.hd .sub{font-size:11.5px;color:var(--txt3);margin-top:3px;letter-spacing:.2px}
+
+/* ---------- 通用卡片 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px;
+  box-shadow:var(--shadow)}
+.card.tight{padding:13px}
+.sec-t{font-size:12px;font-weight:700;color:var(--txt3);letter-spacing:1.4px;margin:20px 2px 10px;text-transform:uppercase}
+.sec-t:first-child{margin-top:4px}
+
+/* ---------- 倒计时 ---------- */
+.cd{background:linear-gradient(140deg,#4a7cb5,#3b6ea8 55%,#4a5f96);border:1px solid rgba(59,110,168,.3);
+  border-radius:18px;padding:18px;margin-bottom:13px;position:relative;overflow:hidden;
+  box-shadow:0 8px 22px rgba(59,110,168,.24)}
+.cd::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}
+.cd-main{display:flex;align-items:flex-end;gap:10px;position:relative;z-index:1}
+.cd-num{font-size:46px;font-weight:800;line-height:1;letter-spacing:-1.5px;color:#f4f8fd}
+.cd-unit{font-size:14px;color:rgba(244,248,253,.9);font-weight:600;padding-bottom:6px}
+.cd-lbl{font-size:12.5px;color:rgba(244,248,253,.86);margin-top:7px;position:relative;z-index:1}
+.cd-bar{height:5px;background:rgba(255,255,255,.26);border-radius:3px;margin-top:13px;overflow:hidden;position:relative;z-index:1}
+.cd-bar i{display:block;height:100%;border-radius:3px;background:#e8f0fa;transition:width .6s cubic-bezier(.2,.8,.3,1)}
+.cd-meta{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(244,248,253,.78);margin-top:7px;position:relative;z-index:1}
+
+/* ---------- 今日课程 ---------- */
+.today-hd{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:700;padding:3.5px 10px;border-radius:20px;letter-spacing:.4px;white-space:nowrap}
+.pill.ph{background:rgba(59,110,168,.11);color:#3b6ea8;border:1px solid rgba(59,110,168,.24)}
+
+.task{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:none;padding-bottom:2px}
+.task:first-of-type{padding-top:2px}
+.ck{width:23px;height:23px;min-width:23px;border-radius:7px;border:2px solid #bccadd;
+  display:flex;align-items:center;justify-content:center;transition:.18s;background:#fff}
+.ck:active{transform:scale(.88)}
+.ck.done{background:var(--ok);border-color:var(--ok)}
+.ck.done::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg) translate(-1px,-1px)}
+.task-l{flex:1;min-width:0}
+.task-n{font-size:14px;font-weight:600;letter-spacing:.2px}
+.task-s{font-size:11.5px;color:var(--txt3);margin-top:2px}
+.task.done .task-n{color:var(--txt3);text-decoration:line-through;text-decoration-color:var(--txt3)}
+
+/* 章节小节列表 */
+.subs{margin-top:9px;border-left:2px solid #ccd7e6;padding-left:12px}
+.sub{font-size:12.5px;color:var(--txt2);padding:4px 0;line-height:1.5;display:flex;gap:8px}
+.sub b{color:var(--txt3);font-weight:600;min-width:38px;font-size:11.5px;padding-top:1px}
+
+/* ---------- 进度环 ---------- */
+.rows{display:flex;gap:11px;flex-wrap:wrap}
+.stat{flex:1;min-width:calc(50% - 6px);background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stat-v{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.stat-k{font-size:11.5px;color:var(--txt3);margin-top:3px}
+.stat-sub{font-size:11px;color:var(--txt2);margin-top:5px}
+
+.pbar{height:7px;background:#dbe3ee;border-radius:4px;overflow:hidden;margin-top:9px}
+.pbar i{display:block;height:100%;border-radius:4px;transition:width .55s cubic-bezier(.2,.8,.3,1)}
+
+/* ---------- 周卡片 ---------- */
+.wk{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px;
+  position:relative;overflow:hidden;transition:.2s;box-shadow:var(--shadow)}
+.wk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;background:var(--c,#5b8def)}
+.wk.now{border-color:rgba(59,110,168,.42);box-shadow:0 0 0 1px rgba(59,110,168,.14),0 6px 18px rgba(59,110,168,.14)}
+.wk.past{opacity:.62}
+.wk-h{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
+.wk-n{font-size:15px;font-weight:700}
+.wk-n em{font-style:normal;font-size:11.5px;color:var(--txt3);font-weight:500;margin-left:6px}
+.wk-d{font-size:10.5px;color:var(--txt3);text-align:right;line-height:1.4;white-space:nowrap}
+.wk-ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.chip{font-size:11.5px;padding:4px 9px;border-radius:8px;background:#e7edf5;
+  color:var(--txt2);border:1px solid var(--line);line-height:1.35}
+.chip b{color:#3b6ea8;font-weight:700;margin-right:3px}
+.wk-f{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--txt3);margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.mini{display:flex;gap:5px;margin-left:auto}
+.mb{font-size:10.5px;padding:2.5px 7px;border-radius:6px;background:#e7edf5;color:var(--txt3)}
+.mb.on{background:rgba(47,143,104,.14);color:#2f8f68}
+
+/* ---------- 章节列表 ---------- */
+.chp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;
+  box-shadow:var(--shadow)}
+.chp-h{display:flex;align-items:flex-start;gap:11px}
+.chp-no{width:34px;height:34px;min-width:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:800;background:rgba(59,110,168,.11);color:#3b6ea8}
+.chp-t{flex:1;min-width:0}
+.chp-nm{font-size:14.5px;font-weight:600;line-height:1.4}
+.chp-meta{font-size:11px;color:var(--txt3);margin-top:3px}
+.chp-body{margin-top:11px;padding-top:11px;border-top:1px solid var(--line);display:none}
+.chp.open .chp-body{display:block}
+.tri{font-size:10px;color:var(--txt3);transition:.2s;padding:4px}
+.chp.open .tri{transform:rotate(180deg)}
+
+/* ---------- 底部导航 ---------- */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(232,237,244,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);
+  box-shadow:0 -2px 14px rgba(61,84,120,.09);
+  padding-bottom:var(--safe-b)}
+.nav-in{max-width:640px;margin:0 auto;display:flex;padding:7px 4px 8px}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;color:#8b99ae;transition:.18s}
+.nv.on{color:var(--accent)}
+.nv svg{width:22px;height:22px;stroke-width:1.9}
+.nv span{font-size:10.5px;font-weight:600;letter-spacing:.2px}
+
+/* ---------- 按钮 ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px;
+  border-radius:12px;background:var(--card2);border:1px solid var(--line2);font-size:14px;font-weight:600;transition:.16s}
+.btn:active{transform:scale(.98);opacity:.85}
+.btn.pri{background:linear-gradient(135deg,#3b6ea8,#5585bd);border-color:transparent;color:#f4f8fd;
+  box-shadow:0 4px 13px rgba(59,110,168,.26)}
+.btn.dg{color:#c05046;border-color:rgba(192,80,70,.26);background:#f7f9fc}
+.btn.sm{padding:9px;font-size:13px;background:#f0f4f9}
+
+/* ---------- 表单 ---------- */
+.fld{margin-bottom:13px}
+.fld label{display:block;font-size:12px;color:var(--txt2);margin-bottom:6px;font-weight:600}
+.fld input[type=date],.fld input[type=number],.fld textarea,.fld input[type=text]{
+  width:100%;padding:11px 13px;border-radius:11px;background:#f4f7fb;border:1px solid var(--line2);
+  color:var(--txt);outline:none;transition:.18s}
+.fld input:focus,.fld textarea:focus{border-color:var(--accent);background:#f7fafd;
+  box-shadow:0 0 0 3px rgba(59,110,168,.10)}
+.fld textarea{resize:vertical;min-height:78px;line-height:1.6}
+.fld .hint{font-size:11px;color:var(--txt3);margin-top:5px;line-height:1.5}
+
+.seg{display:flex;background:#dfe6f0;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:600;color:var(--txt3);transition:.16s}
+.seg button.on{background:#f7f9fc;color:var(--accent);box-shadow:0 2px 7px rgba(61,84,120,.13)}
+
+/* ---------- 进度报告 ---------- */
+.rep-b{font-size:13px;color:var(--txt2);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+
+/* ---------- 空状态 ---------- */
+.empty{text-align:center;padding:34px 20px;color:var(--txt3)}
+.empty svg{width:42px;height:42px;opacity:.4;margin-bottom:11px}
+.empty p{font-size:13px}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(14px);
+  background:rgba(43,58,82,.95);color:#eef2f8;padding:10px 20px;border-radius:11px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.26s;z-index:99;
+  backdrop-filter:blur(10px);white-space:nowrap;max-width:90vw;box-shadow:0 6px 18px rgba(43,58,82,.24)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- 弹层 ---------- */
+#modal{position:fixed;inset:0;z-index:100;background:rgba(43,58,82,.36);backdrop-filter:blur(4px);
+  display:none;align-items:flex-end;justify-content:center}
+#modal.on{display:flex}
+.mbox{background:#f7f9fc;width:100%;max-width:640px;border-radius:20px 20px 0 0;
+  padding:20px 18px calc(20px + var(--safe-b));max-height:86vh;overflow-y:auto;
+  animation:up .26s cubic-bezier(.2,.8,.3,1);box-shadow:0 -8px 28px rgba(43,58,82,.16)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.mbox h3{font-size:17px;font-weight:700;margin-bottom:14px}
+.grab{width:38px;height:4px;border-radius:3px;background:#ccd7e6;margin:0 auto 15px}
+
+.fc{font-size:12px;color:var(--txt2);line-height:1.65;padding:11px 13px;background:#e9eff7;
+  border-radius:11px;border-left:3px solid var(--accent)}
+
+.divider{height:1px;background:var(--line);margin:15px 0}
+.row2{display:flex;gap:9px}
+.row2>*{flex:1}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 今日 ============ -->
+  <div class="page on" id="p-today">
+    <div class="hd">
+      <div class="hd-top">
+        <div><h1 id="t-hello">今日学习</h1><div class="sub" id="t-date"></div></div>
+      </div>
+    </div>
+    <div id="t-body"></div>
+  </div>
+
+  <!-- ============ 周计划 ============ -->
+  <div class="page" id="p-weeks">
+    <div class="hd">
+      <div class="hd-top"><div><h1>学习计划</h1><div class="sub" id="w-sub">58 周 · 57 考点 · 4 阶段</div></div></div>
+    </div>
+    <div id="w-filter" class="seg" style="margin-bottom:14px">
+      <button data-f="all" class="on">全部</button>
+      <button data-f="now">当前</button>
+      <button data-f="todo">未完成</button>
+      <button data-f="done">已完成</button>
+    </div>
+    <div id="w-body"></div>
+  </div>
+
+  <!-- ============ 章节 ============ -->
+  <div class="page" id="p-chapters">
+    <div class="hd">
+      <div class="hd-top"><div><h1>考点进度</h1><div class="sub" id="c-sub"></div></div></div>
+    </div>
+    <div id="c-body"></div>
+  </div>
+
+  <!-- ============ 单词 ============ -->
+  <div class="page" id="p-words">
+    <div class="hd">
+      <div class="hd-top"><div><h1>英语二词汇</h1><div class="sub" id="wd-sub"></div></div></div>
+    </div>
+    <div id="wd-body"></div>
+  </div>
+
+  <!-- ============ 数据 ============ -->
+  <div class="page" id="p-stats">
+    <div class="hd">
+      <div class="hd-top"><div><h1>学习数据</h1><div class="sub">进度总览与学习记录</div></div></div>
+    </div>
+    <div id="s-body"></div>
+  </div>
+
+  <!-- ============ 设置 ============ -->
+  <div class="page" id="p-set">
+    <div class="hd">
+      <div class="hd-top"><div><h1>设置</h1><div class="sub">个性化与数据管理</div></div></div>
+    </div>
+    <div id="g-body"></div>
+  </div>
+
+  <!-- 导航 -->
+  <nav class="nav"><div class="nav-in" id="nav"></div></nav>
+</div>
+
+<div id="toast"></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script>
+/* ============ 内嵌数据：MPAcc（会计专硕）备考计划 ============ */
+/* 初试：199 管理类联考综合（数学 75 + 逻辑 60 + 写作 65）+ 204 英语二（100），总分 300 */
+const PLAN_WEEKS = 57;
+const CHAPTER_TOTAL = 57;
+const PHASES = [
+  {id:0,name:'基础打底',stage:'基础阶段',weeks:[1,21],daily:'2—2.5 小时',method:'数学专题精讲 + 逻辑形式推理 + 英语词汇与长难句',color:'#3b6ea8',
+   content:'数学四大板块（算术/代数/几何/数据分析）系统过一遍；逻辑打通形式推理；英语二 5500 词完成首轮，开始长难句拆解。',
+   tips:{zero:'零基础/跨考：数学从算术、代数起步，先把公式推导和运算速度练熟；逻辑不追求速度，先建立"把文字翻译成符号"的习惯；英语每天固定 1 个 List + 2 句长难句，不要断。',
+         base:'有基础：数学跳过基础运算直接攻易错题型（条件充分性判断）；逻辑主攻假言命题与综合推理；英语主攻精读与长难句。'},
+   books:{zero:['【教材】数学分册 + 逻辑分册（机工版 / 老吕系列均可）','【课程】基础班（数学、逻辑）','【资料】英语二真题 2010 年起，留到真题阶段再动'],
+          base:['【教材】数学分册 + 逻辑分册','【课程】基础班（重点章节跳听）','【资料】英语二真题 + 词汇书（按 List 推进）']}},
+  {id:1,name:'强化提升',stage:'强化阶段',weeks:[22,37],daily:'3 小时',method:'写作两大题型立模板 + 英语阅读按题型专项 + 数学逻辑专题刷题',color:'#3d7f94',
+   content:'论证有效性分析与论说文建立写作框架；英语阅读按细节/推断/主旨/词义四类专项突破；数学逻辑按专题集中刷题，形成错题本。',
+   tips:{zero:'零基础/跨考：写作先背结构再动笔，前 3 篇允许"套模板"，第 4 篇开始脱稿；数学逻辑按专题刷，一题一复盘，错题必须写错因。',
+         base:'有基础：写作直接上真题，找研友或批改服务互评；数学逻辑限时刷题，重点练条件充分性判断和综合推理。'},
+   books:{zero:['【教材】写作分册','【课程】强化班（数学、逻辑、写作）','【资料】英语二真题阅读 + 数学逻辑专项题库'],
+          base:['【教材】写作分册 + 真题范文','【课程】强化班','【资料】专项题库 + 错题本']}},
+  {id:2,name:'真题实战',stage:'真题阶段',weeks:[38,49],daily:'3—3.5 小时',method:'成套限时训练 + 逐题复盘',color:'#b8811f',
+   content:'管综与英语二真题按年份成套限时完成：管综 3 小时、英语二 3 小时，做完当天复盘，错题进错题本。',
+   tips:{zero:'零基础/跨考：先按年份顺序做，不追求分数，重点是把"做不完"变成"做得完"；每套卷复盘时间不少于做题时间的一半。',
+         base:'有基础：严格掐时间，管综按"数学 60 分钟 / 逻辑 50 分钟 / 写作 60 分钟"分配，练取舍。'},
+   books:{zero:['【资料】管综真题（2013 起）+ 英语二真题（2010 起）','【工具】答题卡 + 计时器'],
+          base:['【资料】管综真题 + 英语二真题','【工具】答题卡 + 计时器']}},
+  {id:3,name:'冲刺模考',stage:'冲刺阶段',weeks:[50,58],daily:'3 小时',method:'全真模考 + 作文定稿 + 错题回炉',color:'#6d5a9e',
+   content:'每周 1—2 套全真模考，严格按考试时间（上午 8:30—11:30 管综，下午 14:00—17:00 英语二）；作文模板定稿并背熟素材。',
+   tips:{zero:'零基础/跨考：模考后只做一件事——把错题归类，不再碰新题；作文背自己写过的版本，不要临场换模板。',
+         base:'有基础：模考重点练时间分配和心态，写作追求稳定 25+，不必追求满分。'},
+   books:{zero:['【资料】模拟卷 6—8 套 + 近年真题','【工具】答题卡、计时器'],
+          base:['【资料】模拟卷 + 近年真题','【工具】答题卡、计时器']}}
+];
+
+const CHAPTERS = [
+  {no:1,name:'【数学】算术：整数、比例与平均值',stage:0,firstWeek:2},
+  {no:2,name:'【数学】整式与分式',stage:0,firstWeek:3},
+  {no:3,name:'【数学】方程与不等式',stage:0,firstWeek:4},
+  {no:4,name:'【数学】函数与数列',stage:0,firstWeek:5},
+  {no:5,name:'【数学】应用题四大模型',stage:0,firstWeek:6},
+  {no:6,name:'【数学】平面几何',stage:0,firstWeek:7},
+  {no:7,name:'【数学】立体几何',stage:0,firstWeek:8},
+  {no:8,name:'【数学】解析几何',stage:0,firstWeek:9},
+  {no:9,name:'【数学】排列组合',stage:0,firstWeek:10},
+  {no:10,name:'【数学】概率初步',stage:0,firstWeek:11},
+  {no:11,name:'【数学】数据描述',stage:0,firstWeek:12},
+  {no:12,name:'【逻辑】概念、命题与推理基础',stage:0,firstWeek:2},
+  {no:13,name:'【逻辑】直言命题与对当关系',stage:0,firstWeek:3},
+  {no:14,name:'【逻辑】三段论',stage:0,firstWeek:4},
+  {no:15,name:'【逻辑】联言命题与选言命题',stage:0,firstWeek:5},
+  {no:16,name:'【逻辑】假言命题与推理规则',stage:0,firstWeek:6},
+  {no:17,name:'【逻辑】模态命题与关系命题',stage:0,firstWeek:7},
+  {no:18,name:'【逻辑】削弱型题目',stage:0,firstWeek:8},
+  {no:19,name:'【逻辑】加强型题目',stage:0,firstWeek:9},
+  {no:20,name:'【逻辑】假设型题目',stage:0,firstWeek:10},
+  {no:21,name:'【逻辑】解释型与评价型题目',stage:0,firstWeek:11},
+  {no:22,name:'【逻辑】归纳、类比与论证结构',stage:0,firstWeek:12},
+  {no:23,name:'【逻辑】综合推理：排列与位置',stage:0,firstWeek:13},
+  {no:24,name:'【逻辑】综合推理：分组与匹配',stage:0,firstWeek:14},
+  {no:25,name:'【逻辑】综合推理：对应与计算',stage:0,firstWeek:15},
+  {no:26,name:'【写作】论证有效性分析：缺陷识别基础',stage:1,firstWeek:22},
+  {no:27,name:'【写作】论证有效性分析：常见谬误',stage:1,firstWeek:23},
+  {no:28,name:'【写作】论证有效性分析：行文结构',stage:1,firstWeek:24},
+  {no:29,name:'【写作】论证有效性分析：真题演练',stage:1,firstWeek:25},
+  {no:30,name:'【写作】论说文：审题与立意',stage:1,firstWeek:26},
+  {no:31,name:'【写作】论说文：结构与分论点',stage:1,firstWeek:27},
+  {no:32,name:'【写作】论说文：论据素材',stage:1,firstWeek:28},
+  {no:33,name:'【写作】论说文：真题演练与批改',stage:1,firstWeek:29},
+  {no:34,name:'【英语】词汇一轮：List 1—15',stage:0,firstWeek:2},
+  {no:35,name:'【英语】词汇一轮：List 16—30',stage:0,firstWeek:4},
+  {no:36,name:'【英语】长难句与语法基础',stage:0,firstWeek:6},
+  {no:37,name:'【英语】阅读：细节题',stage:0,firstWeek:11},
+  {no:38,name:'【英语】阅读：推断题',stage:0,firstWeek:16},
+  {no:39,name:'【英语】阅读：主旨与态度题',stage:0,firstWeek:17},
+  {no:40,name:'【英语】阅读：词义句意题',stage:0,firstWeek:18},
+  {no:41,name:'【英语】新题型',stage:0,firstWeek:19},
+  {no:42,name:'【英语】完形填空',stage:0,firstWeek:20},
+  {no:43,name:'【英语】翻译：英译汉',stage:1,firstWeek:30},
+  {no:44,name:'【英语】小作文：书信与通知',stage:1,firstWeek:31},
+  {no:45,name:'【英语】大作文：图表作文',stage:1,firstWeek:32},
+  {no:46,name:'【真题】管综套卷 2013—2015',stage:2,firstWeek:38},
+  {no:47,name:'【真题】管综套卷 2016—2018',stage:2,firstWeek:40},
+  {no:48,name:'【真题】管综套卷 2019—2022',stage:2,firstWeek:42},
+  {no:49,name:'【真题】英语二 2010—2013',stage:2,firstWeek:44},
+  {no:50,name:'【真题】英语二 2014—2017',stage:2,firstWeek:46},
+  {no:51,name:'【真题】英语二 2018—2021',stage:2,firstWeek:48},
+  {no:52,name:'【真题】近三年全套 2022—2024',stage:3,firstWeek:50},
+  {no:53,name:'【模考】管综全真模考',stage:3,firstWeek:52},
+  {no:54,name:'【模考】英语二全真模考',stage:3,firstWeek:54},
+  {no:55,name:'【冲刺】错题复盘与考点串讲',stage:3,firstWeek:56},
+  {no:56,name:'【冲刺】写作模板定稿与素材背诵',stage:3,firstWeek:57},
+  {no:57,name:'【冲刺】考前一周调整',stage:3,firstWeek:58},
+];
+
+const WEEKS = [
+  {w:1,ch:[],label:'启动周：确定目标院校与目标分数（管综 150+ / 英语二 70+）；备齐数学分册、逻辑分册、写作分册与英语二真题；把每天固定学习时段写进日程',special:'review'},
+  {w:2,ch:[1,12,34]},
+  {w:3,ch:[2,13,34]},
+  {w:4,ch:[3,14,35]},
+  {w:5,ch:[4,15,35]},
+  {w:6,ch:[5,16,36]},
+  {w:7,ch:[6,17]},
+  {w:8,ch:[7,18]},
+  {w:9,ch:[8,19]},
+  {w:10,ch:[9,20]},
+  {w:11,ch:[10,21,37]},
+  {w:12,ch:[11,22,37]},
+  {w:13,ch:[23]},
+  {w:14,ch:[24]},
+  {w:15,ch:[25]},
+  {w:16,ch:[38]},
+  {w:17,ch:[39]},
+  {w:18,ch:[40]},
+  {w:19,ch:[41]},
+  {w:20,ch:[42]},
+  {w:21,ch:[],label:'基础阶段收尾：数学/逻辑/英语三科阶段测试，整理错题本，找出薄弱专题',special:'review'},
+  {w:22,ch:[26]},
+  {w:23,ch:[27]},
+  {w:24,ch:[28]},
+  {w:25,ch:[29]},
+  {w:26,ch:[30]},
+  {w:27,ch:[31]},
+  {w:28,ch:[32]},
+  {w:29,ch:[33]},
+  {w:30,ch:[43]},
+  {w:31,ch:[44]},
+  {w:32,ch:[45]},
+  {w:33,ch:[],label:'强化回顾：数学错题二刷（按专题，条件充分性判断重点）',special:'review'},
+  {w:34,ch:[],label:'强化回顾：逻辑套题限时训练（60 分钟 30 题）',special:'review'},
+  {w:35,ch:[],label:'强化回顾：英语阅读二刷 + 长难句复训',special:'review'},
+  {w:36,ch:[],label:'写作批改周：论证有效性分析 2 篇 + 论说文 2 篇',special:'review'},
+  {w:37,ch:[],label:'阶段测评：管综 + 英语二各一套（全真模拟，掐时间）',special:'review'},
+  {w:38,ch:[46],focus:'管综 3 小时成套，先保正确率再提速度'},
+  {w:39,ch:[46]},
+  {w:40,ch:[47]},
+  {w:41,ch:[47]},
+  {w:42,ch:[48],focus:'写作两篇必须在 60 分钟内完成'},
+  {w:43,ch:[48]},
+  {w:44,ch:[49],focus:'英语二 3 小时成套，阅读逐句精译'},
+  {w:45,ch:[49]},
+  {w:46,ch:[50]},
+  {w:47,ch:[50]},
+  {w:48,ch:[51]},
+  {w:49,ch:[51]},
+  {w:50,ch:[52],focus:'近三年真题最接近今年命题风格，务必精做'},
+  {w:51,ch:[52]},
+  {w:52,ch:[53],focus:'严格按考试时间：上午 8:30—11:30'},
+  {w:53,ch:[53]},
+  {w:54,ch:[54],focus:'严格按考试时间：下午 14:00—17:00'},
+  {w:55,ch:[54]},
+  {w:56,ch:[55]},
+  {w:57,ch:[56],focus:'定稿后只背自己的版本，不再换模板'},
+  {w:58,ch:[57],focus:'考前三天只回顾，不做新题'}
+];
+
+const SECTIONS = {
+  1:['整数与整除、奇偶质合','分数小数与比例','平均值与增减率','绝对值与运算技巧'],
+  2:['因式分解（十字相乘、分组）','分式化简与求值','多项式除法与余式','根式与有理化'],
+  3:['一元二次方程与判别式','韦达定理应用','绝对值方程与不等式','均值不等式'],
+  4:['二次函数图像与最值','等差数列','等比数列','递推与数列求和'],
+  5:['行程问题','工程问题','浓度问题','利润与折扣'],
+  6:['三角形（全等、相似、面积）','四边形与多边形','圆与圆幂定理','阴影面积与割补'],
+  7:['长方体与正方体','柱体、锥体','球体','表面积与体积综合'],
+  8:['直线方程与斜率','圆的标准方程','点线距离与对称','直线与圆的位置关系'],
+  9:['加法与乘法原理','排列与组合公式','分组分配问题','相邻与不相邻（捆绑、插空）'],
+  10:['古典概型','独立事件与独立重复试验','对立事件与加法公式','条件概率初步'],
+  11:['平均值、中位数、众数','方差与标准差','图表数据分析','极值与区间估计'],
+  12:['概念的内涵与外延','命题与语句','推理的有效性','逻辑基本规律'],
+  13:['六种直言命题','对当关系方阵','换质换位','直言三段论判定'],
+  14:['三段论结构与规则','周延性判定','省略三段论补全','常见谬误识别'],
+  15:['联言命题真假','相容选言','不相容选言','选言推理规则'],
+  16:['充分条件假言','必要条件假言','逆否等价与传递','假言连锁推理'],
+  17:['模态方阵','模态推理','关系命题性质','排序与传递关系'],
+  18:['削弱题型识别','否定前提','切断联系','举反例与另有他因'],
+  19:['加强题型识别','补充前提','建立联系','排除他因'],
+  20:['假设题型识别','搭桥与补漏','否定代入法','必要假设与充分假设'],
+  21:['解释现象与矛盾','解释力度比较','评价论点与论证','找逻辑漏洞'],
+  22:['归纳推理强弱','类比推理','论证的论点论据','论证结构分析'],
+  23:['线性排列','环形排列','位置约束条件','确定性推理起手'],
+  24:['分组问题','匹配问题','多重条件交叉','假设法排除'],
+  25:['元素对应','数量关系推理','真假话问题','代入验证法'],
+  26:['题型与评分标准','找结论与论据','缺陷与漏洞的区别','常见结构模板'],
+  27:['概念混淆与偷换','以偏概全','不当类比','因果倒置与强加因果','样本偏差'],
+  28:['标题写法','开头段模板','主体四段式','结尾段与字数控制'],
+  29:['早年真题精析','限时成文（30 分钟）','自评与互评','高频失分点修正'],
+  30:['材料类型与审题步骤','立意三原则','避免偏题跑题','题目拟定'],
+  31:['五段式结构','分论点切分方法','段落展开（例证、理证）','首尾呼应'],
+  32:['管理与经济类素材','社会热点类素材','人物事例类素材','素材化用与压缩'],
+  33:['真题成文（35 分钟）','卷面与字数','批改反馈修改','形成个人模板'],
+  34:['高频核心词 1—15 单元','词根词缀记忆','熟词僻义','每日复盘机制'],
+  35:['核心词 16—30 单元','易混词辨析','真题高频搭配','二刷标记法'],
+  36:['句子主干识别','三大从句','非谓语动词','特殊句式（倒装、强调）'],
+  37:['定位技巧','同义替换','干扰项特征','真题精读 4 篇/周'],
+  38:['推理边界','段落逻辑关系','作者隐含态度','真题精读 4 篇/周'],
+  39:['文章结构识别','主旨句位置','态度词感情色彩','真题精读 4 篇/周'],
+  40:['上下文线索','指代关系','长句拆解','真题精读 4 篇/周'],
+  41:['小标题匹配','多项对应','段落主题句提取','真题演练'],
+  42:['逻辑关系词','固定搭配','上下文复现','真题演练 2 篇/周'],
+  43:['拆分与重组','被动语态转换','定语从句处理','真题翻译 2010—2021'],
+  44:['书信格式与称呼','建议信/感谢信/道歉信','通知与告示','模板与个性化'],
+  45:['图表描述句式','数据对比表达','原因分析段','趋势预测与结论'],
+  46:['2013 年管综全卷','2014 年管综全卷','2015 年管综全卷','逐题复盘与错因归类'],
+  47:['2016 年管综全卷','2017 年管综全卷','2018 年管综全卷','时间分配优化'],
+  48:['2019—2020 年管综','2021—2022 年管综','写作双篇限时','错题本回炉'],
+  49:['2010—2011 年','2012—2013 年','阅读逐句精译','生词与长难句归档'],
+  50:['2014—2015 年','2016—2017 年','翻译与写作成套','作文对照范文'],
+  51:['2018—2019 年','2020—2021 年','严格 3 小时成套','错题二刷'],
+  52:['2022 年全套','2023 年全套','2024 年全套','命题趋势总结'],
+  53:['模考一（严格 8:30—11:30）','模考二','模考三','分数曲线与薄弱板块定位'],
+  54:['模考一（严格 14:00—17:00）','模考二','模考三','阅读正确率曲线'],
+  55:['数学错题二刷','逻辑错题二刷','英语错题回看','高频考点清单'],
+  56:['论证有效性分析定稿','论说文定稿','万能素材 10 条','默写与限时成文'],
+  57:['真题回顾（不碰新题）','证件与考场踩点','作息调整到考试节奏','心态与答题策略'],
+};
+const PREVIEW_SECTIONS = {};
+
+/* ============ 工具 ============ */
+const $ = s => document.querySelector(s);
+const CH = n => CHAPTERS.find(c => c.no === n);
+const WK = n => WEEKS.find(x => x.w === n);
+
+/* 第 1 周周一 = 2026-11-09；第 58 周结束 = 2027-12-19 */
+const W1_MON = new Date(2026, 10, 9);
+const PLAN_END = new Date(2027, 11, 19);
+const EXAM = new Date(2027, 11, 18);   /* 2027 年 12 月第三个周六，初试预估日 */
+const DAY = 86400000;
+
+function weekRange(w){
+  const s = new Date(W1_MON.getTime() + (w-1)*7*DAY);
+  const e = new Date(s.getTime() + 6*DAY);
+  return [s, e];
+}
+function fmt(d){ return `${d.getMonth()+1} 月 ${d.getDate()} 日`; }
+function fmtShort(d){ return `${d.getMonth()+1}/${d.getDate()}`; }
+function ymd(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function today0(){ const t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+function days(a,b){ return Math.round((b-a)/DAY); }
+
+/* 根据日期求周次：1..PLAN_WEEKS，未开始返回 0，已结束返回 PLAN_WEEKS+1 */
+function weekOf(d){
+  const diff = days(W1_MON, d);
+  if(diff < 0) return 0;
+  const w = Math.floor(diff/7)+1;
+  return w > PLAN_WEEKS ? PLAN_WEEKS + 1 : w;
+}
+const PHASE_OF_WEEK = w => PHASES.find(p => w>=p.weeks[0] && w<=p.weeks[1]) || PHASES[0];
+
+/* ============ 状态 ============ */
+const KEY = 'cpa_acc_plan_v1';
+let S = load();
+
+function defaults(){
+  return {
+    startDate: '2026-09-28',
+    learner: 'zero',                 /* zero | base */
+    dailyGoal: 120,                  /* 分钟 */
+    tasks: {},                       /* "w:ch:type" -> 1 */
+    checked: {},                     /* "w:ch" -> 1（整章完成） */
+    sections: {},                    /* "ch:i" -> 1 */
+    notes: [],                       /* {id,ch,txt,ts} */
+    logs: {},                        /* "2026-10-03" -> 分钟 */
+    words: {},                       /* listIdx(1-30) -> 已完成轮数 */
+    wordStart: '2026-11-09',         /* 背单词起始日期（默认与计划同步启动） */
+    wordDaily: 1                     /* 每天新学 list 数：1 | 2 */
+  };
+}
+function load(){
+  try{
+    const r = localStorage.getItem(KEY);
+    const s = r ? Object.assign(defaults(), JSON.parse(r)) : defaults();
+    /* 固定配置：考生类型=零基础，每天新学 1 个 List（30 天/轮） */
+    s.learner = 'zero';
+    s.wordDaily = 1;
+    return s;
+  }catch(e){ return defaults(); }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('存储失败'); }
+}
+
+/* 任务类型：单选项「学习」 */
+const TT = [
+  {k:'listen', n:'学习', d:'完成本考点的学习（含做题与复盘）'}
+];
+const tkey = (w,ch,k) => `${w}:${ch}:${k}`;
+/* 兼容旧数据：历史上「做题」「复盘」勾过任一项，都视为已学习 */
+const isDone = (w,ch,k) => !!(S.tasks[tkey(w,ch,k)] || S.tasks[tkey(w,ch,'do')] || S.tasks[tkey(w,ch,'review')]);
+
+/* 一周里某章是否已学习（0 / 1） */
+function chWeekProgress(w, ch){
+  return isDone(w, ch, 'listen') ? 1 : 0;
+}
+/* 该周整体进度 0..1 */
+function weekProgress(w){
+  const k = WK(w);
+  if(!k || !k.ch.length){
+    /* 特殊周：用单一完成标记 */
+    return S.checked[`${w}:special`] ? 1 : 0;
+  }
+  const c = CH(k.ch[0]);
+  return c ? chWeekProgress(w, k.ch[0]) : 0;
+}
+/* 周是否完成 */
+function weekDone(w){ return weekProgress(w) >= 1; }
+
+/* 全书章节总进度（按首次学习周） */
+function chapterProgress(no){
+  const c = CH(no);
+  if(!c) return 0;
+  const w = c.firstWeek;
+  return chWeekProgress(w, no);
+}
+
+/* 全局统计 */
+function globalStats(){
+  let total = 0, done = 0;
+  WEEKS.forEach(k => {
+    if(!k.ch.length){
+      total += 1;
+      if(S.checked[`${k.w}:special`]) done += 1;
+    } else {
+      k.ch.forEach(chNo => {
+        total += 1;
+        done += chWeekProgress(k.w, chNo);
+      });
+    }
+  });
+  return { total, done, pct: total ? Math.round(done/total*100) : 0 };
+}
+
+/* 阶段统计 */
+function phaseStats(p){
+  let total = 0, done = 0;
+  for(let w=p.weeks[0]; w<=p.weeks[1]; w++){
+    const k = WK(w); if(!k) continue;
+    if(!k.ch.length){
+      total += 1;
+      if(S.checked[`${w}:special`]) done += 1;
+    } else {
+      k.ch.forEach(chNo => {
+        total += 1;
+        done += chWeekProgress(w, chNo);
+      });
+    }
+  }
+  return { total, done, pct: total ? Math.round(done/total*100) : 0 };
+}
+
+/* ============ 渲染：今日 ============ */
+function renderToday(){
+  const t = today0();
+  const w = weekOf(t);
+  const [s,e] = weekRange(w>0 && w<=PLAN_WEEKS ? w : (w===0?1:PLAN_WEEKS));
+
+  $('#t-date').textContent = `${t.getFullYear()} 年 ${t.getMonth()+1} 月 ${t.getDate()} 日 · 星期${'日一二三四五六'[t.getDay()]}`;
+
+  const examDays = days(t, EXAM);
+  const g = globalStats();
+
+  /* 倒计时卡片 */
+  let cdHtml;
+  if(examDays > 0){
+    const passed = days(W1_MON, t);
+    const totalDays = days(W1_MON, PLAN_END) + 1;
+    const timePct = Math.max(0, Math.min(100, Math.round(passed/totalDays*100)));
+    cdHtml = `
+      <div class="cd">
+        <div class="cd-main">
+          <div class="cd-num">${examDays}</div>
+          <div class="cd-unit">天后考试</div>
+        </div>
+        <div class="cd-lbl">预计考试日：2027 年 12 月 18 日 · 备考周期已过 ${timePct}%</div>
+        <div class="cd-bar"><i style="width:${g.pct}%"></i></div>
+        <div class="cd-meta"><span>学习进度 ${g.pct}%</span><span>${g.done} / ${g.total} 项任务</span></div>
+      </div>`;
+  } else {
+    cdHtml = `<div class="cd"><div class="cd-main"><div class="cd-num" style="font-size:30px">备考进行中</div></div>
+      <div class="cd-lbl">保持节奏，稳步推进</div>
+      <div class="cd-bar"><i style="width:${g.pct}%"></i></div>
+      <div class="cd-meta"><span>学习进度 ${g.pct}%</span><span>${g.done} / ${g.total} 项</span></div></div>`;
+  }
+
+  /* 当前周任务 */
+  let taskHtml = '';
+  if(w === 0){
+    taskHtml = `<div class="card"><div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <p>学习计划尚未开始</p>
+      <p style="margin-top:6px;font-size:12px">计划于 2026 年 11 月 9 日启动</p></div></div>`;
+  } else if(w === PLAN_WEEKS + 1){
+    taskHtml = `<div class="card"><div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg>
+      <p>${PLAN_WEEKS} 周计划已全部走完</p>
+      <p style="margin-top:6px;font-size:12px">祝考试顺利</p></div></div>`;
+  } else {
+    const k = WK(w), ph = PHASE_OF_WEEK(w);
+    taskHtml += `<div class="card">
+      <div class="today-hd">
+        <span class="pill ph" style="background:${ph.color}22;color:${ph.color};border-color:${ph.color}44">${ph.name}</span>
+        <span class="pill ph">第 ${w} 周</span>
+        <span style="font-size:11.5px;color:var(--txt3);margin-left:auto">${fmt(s)} — ${fmt(e)}</span>
+      </div>`;
+    taskHtml += `<div class="fr" style="font-size:12px;color:var(--txt3);margin-bottom:12px;line-height:1.6">
+      建议每天学习 <b style="color:var(--txt2)">${ph.daily}</b> · ${ph.method}</div>`;
+
+    if(!k.ch.length){
+      taskHtml += `<div style="font-size:13.5px;line-height:1.7;color:var(--txt2)">${k.label||''}</div>`;
+      if(k.note) taskHtml += `<div class="fc" style="margin-top:11px">${k.note}</div>`;
+      const done = !!S.checked[`${w}:special`];
+      taskHtml += `<div class="task ${done?'done':''}" style="margin-top:10px" onclick="tgSpecial(${w})">
+        <div class="ck ${done?'done':''}"></div>
+        <div class="task-l"><div class="task-n">本周任务已完成</div>
+        <div class="task-s">点击标记完成状态</div></div></div>`;
+    } else {
+      k.ch.forEach(no => {
+        const c = CH(no);
+        if(!c) return;
+        taskHtml += `<div style="margin-bottom:4px">
+          <div style="font-size:14px;font-weight:700;margin:12px 0 2px">
+            <span style="color:var(--txt3);font-size:11.5px;font-weight:600;margin-right:5px">考点 ${no}</span>${c.name}
+          </div>`;
+        TT.forEach(tp => {
+          const d = isDone(w, no, tp.k);
+          taskHtml += `<div class="task ${d?'done':''}" onclick="tgTask(${w},${no},'${tp.k}')">
+            <div class="ck ${d?'done':''}"></div>
+            <div class="task-l"><div class="task-n">${tp.n}</div>
+            <div class="task-s">${tp.d}</div></div></div>`;
+        });
+        taskHtml += `</div>`;
+      });
+      if(k.focus) taskHtml += `<div class="fc" style="margin-top:13px"><b>题目训练侧重点：</b>${k.focus}</div>`;
+      if(k.note) taskHtml += `<div class="fc" style="margin-top:9px">${k.note}</div>`;
+    }
+    taskHtml += `<div style="margin-top:14px;padding-top:13px;border-top:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--txt3);margin-bottom:7px">
+        <span>本周进度</span><span>${Math.round(weekProgress(w)*100)}%</span></div>
+      <div class="pbar"><i style="width:${weekProgress(w)*100}%;background:${ph.color}"></i></div>
+    </div>`;
+    taskHtml += `</div>`;
+  }
+
+  /* 今日单词 */
+  const wpos = wordPosition();
+  let wordHtml = '';
+  if(wpos.started){
+    const wDone = (S.words[wpos.list]||0) >= wpos.round;
+    const rDone = wordRoundDone(wpos.round);
+    wordHtml = `<div class="card" onclick="go('words')" style="cursor:pointer">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:46px;height:46px;min-width:46px;border-radius:13px;background:${wDone?'var(--ok)':'rgba(59,110,168,.12)'};
+          color:${wDone?'#fff':'var(--accent)'};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1">
+          <span style="font-size:8.5px;font-weight:800;letter-spacing:.5px">LIST</span>
+          <span style="font-size:16px;font-weight:800">${wpos.list}</span>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:7px">
+            <span style="font-size:14px;font-weight:700">今日单词</span>
+            <span class="pill ph">第 ${wpos.round} 轮</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--txt3);margin-top:3px">
+            本轮 ${rDone}/${WORD_TOTAL_LISTS} · ${wDone?'已完成 ✓':'待完成'}</div>
+        </div>
+        <div class="ck ${wDone?'done':''}" style="pointer-events:none"></div>
+      </div>
+    </div>`;
+  }
+
+  /* 学习时长打卡 */
+  const tk = ymd(t);
+  const mins = S.logs[tk] || 0;
+  const goal = S.dailyGoal;
+  const goalPct = Math.min(100, Math.round(mins/goal*100));
+  let logHtml = `<div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px">
+      <div style="font-size:14px;font-weight:700">今日学习时长</div>
+      <div style="font-size:20px;font-weight:800;color:${goalPct>=100?'var(--ok)':'var(--accent)'}">
+        ${mins}<span style="font-size:12px;color:var(--txt3);font-weight:600"> 分钟</span></div>
+    </div>
+    <div class="pbar"><i style="width:${goalPct}%;background:${goalPct>=100?'var(--ok)':'linear-gradient(90deg,#5b8def,#7fb0ff)'}"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--txt3);margin-top:6px">
+      <span>目标 ${goal} 分钟</span><span>${goalPct}%</span></div>
+    <div style="display:flex;gap:7px;margin-top:12px">
+      ${[15,30,60].map(m=>`<button class="btn sm" onclick="addLog(${m})">+${m}分</button>`).join('')}
+      <button class="btn sm" onclick="openLog()">手动</button>
+    </div>
+  </div>`;
+
+  $('#t-body').innerHTML = cdHtml + taskHtml + wordHtml + logHtml;
+}
+
+/* ============ 交互 ============ */
+function tgTask(w, ch, k){
+  const key = tkey(w, ch, k);
+  if(S.tasks[key]){
+    delete S.tasks[key];
+  } else {
+    S.tasks[key] = 1;
+    /* 清掉旧版细分标记，保持数据干净 */
+    delete S.tasks[tkey(w, ch, 'do')];
+    delete S.tasks[tkey(w, ch, 'review')];
+  }
+  save();
+  const body = document.getElementById('t-body');
+  const sc = window.scrollY;
+  if($('#p-today').classList.contains('on')) renderToday();
+  if($('#p-weeks').classList.contains('on')) renderWeeks(curFilter);
+  if($('#p-chapters').classList.contains('on')) renderChapters();
+  window.scrollTo(0, sc);
+}
+function tgSpecial(w){
+  const key = `${w}:special`;
+  if(S.checked[key]) delete S.checked[key]; else S.checked[key] = 1;
+  save(); renderToday();
+}
+function addLog(m){
+  const tk = ymd(today0());
+  S.logs[tk] = (S.logs[tk]||0) + m;
+  save(); renderToday(); toast(`已记录 ${m} 分钟`);
+}
+function openLog(){
+  const tk = ymd(today0());
+  showModal(`<h3>记录学习时长</h3>
+    <div class="fld"><label>今日已学（分钟）</label>
+      <input type="number" id="m-log" value="${S.logs[tk]||0}" min="0" step="5"></div>
+    <button class="btn pri" onclick="saveLog()">保存</button>`);
+}
+function saveLog(){
+  const v = parseInt($('#m-log').value) || 0;
+  S.logs[ymd(today0())] = v; save(); closeModal(); renderToday(); toast('已保存');
+}
+
+/* ============ 渲染：周计划 ============ */
+let curFilter = 'all';
+function renderWeeks(f){
+  f = f || curFilter; curFilter = f;
+  const t = today0(); const nowW = weekOf(t);
+  let html = '';
+  const nowPh = (nowW>=1 && nowW<=PLAN_WEEKS) ? PHASE_OF_WEEK(nowW) : -1;
+
+  if(f === 'now'){
+    if(nowW < 1){ html = emptyBox('计划尚未开始','首个学习周为 2026 年 11 月 9 日'); }
+    else if(nowW > PLAN_WEEKS){ html = emptyBox('计划已完成',''); }
+    else {
+      const ph = PHASE_OF_WEEK(nowW);
+      html += phaseHeader(ph);
+      html += weekCard(WK(nowW));
+    }
+  } else {
+    PHASES.forEach(p => {
+      const ws = WEEKS.filter(k => k.w >= p.weeks[0] && k.w <= p.weeks[1]);
+      const list = ws.filter(k => {
+        if(f === 'todo') return !weekDone(k.w);
+        if(f === 'done') return weekDone(k.w);
+        return true;
+      });
+      if(!list.length) return;
+      const st = phaseStats(p);
+      html += phaseHeader(p, st);
+      list.forEach(k => html += weekCard(k));
+    });
+    if(!html) html = emptyBox('暂无内容','');
+  }
+  $('#w-body').innerHTML = html;
+}
+function phaseHeader(p, st){
+  const s = `<div class="sec-t" style="display:flex;align-items:center;gap:8px;color:var(--txt2)">
+    <span style="width:8px;height:8px;border-radius:3px;background:${p.color};display:inline-block"></span>
+    ${p.name}<span style="color:var(--txt3);font-weight:500;letter-spacing:0">第 ${p.weeks[0]}—${p.weeks[1]} 周</span>
+    ${st?`<span style="margin-left:auto;color:${p.color};font-weight:700;letter-spacing:0">${st.pct}%</span>`:''}
+  </div>`;
+  return s;
+}
+function weekCard(k){
+  if(!k) return '';
+  const t = today0(); const nowW = weekOf(t);
+  const [s,e] = weekRange(k.w);
+  const ph = PHASE_OF_WEEK(k.w);
+  const prog = weekProgress(k.w);
+  const cls = k.w===nowW ? 'now' : (k.w<nowW ? 'past' : '');
+  let h = `<div class="wk ${cls}" style="--c:${ph.color}">
+    <div class="wk-h">
+      <div class="wk-n">第 ${k.w} 周${k.w===nowW?' <em>本周</em>':''}</div>
+      <div class="wk-d">${fmt(s)}<br>${fmt(e)}</div>
+    </div>`;
+
+  if(!k.ch.length){
+    h += `<div style="font-size:12.5px;color:var(--txt2);line-height:1.65">${k.label||''}</div>`;
+    if(k.note) h += `<div style="font-size:11.5px;color:var(--txt3);margin-top:7px">※ ${k.note}</div>`;
+  } else {
+    h += `<div class="wk-ch">` + k.ch.map(no=>{
+      const c = CH(no); if(!c) return '';
+      return `<span class="chip"><b>考点${no}</b>${c.name}</span>`;
+    }).join('') + `</div>`;
+  }
+
+  if(k.focus) h += `<div style="font-size:11.5px;color:var(--txt3);margin-top:2px">题目侧重：${k.focus}</div>`;
+
+  h += `<div class="wk-f">
+    <span>${Math.round(prog*100)}%</span>
+    <div class="mini">`;
+  if(k.ch.length){
+    const no = k.ch[0];
+    TT.forEach(tp => {
+      h += `<span class="mb ${isDone(k.w,no,tp.k)?'on':''}">${tp.n}</span>`;
+    });
+  }
+  h += `</div></div>`;
+
+  /* 展开的完整任务 */
+  if(k.ch.length){
+    h += `<div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--line)">`;
+    k.ch.forEach(no => {
+      const c = CH(no); if(!c) return;
+      h += `<div style="font-size:12.5px;font-weight:600;color:var(--txt2);margin:9px 0 5px">考点 ${no} · ${c.name}</div>`;
+      h += `<div style="display:flex;gap:6px;flex-wrap:wrap">`;
+      TT.forEach(tp => {
+        const d = isDone(k.w, no, tp.k);
+        h += `<button class="chip" style="${d?'background:rgba(47,143,104,.13);color:#2f8f68;border-color:rgba(47,143,104,.28)':''}"
+          onclick="event.stopPropagation();tgTask(${k.w},${no},'${tp.k}')">${d?'✓ ':'○ '}${tp.n}</button>`;
+      });
+      h += `</div>`;
+    });
+    h += `</div>`;
+  } else {
+    const d = !!S.checked[`${k.w}:special`];
+    h += `<button class="btn sm" style="margin-top:11px;${d?'color:#2f8f68;border-color:rgba(47,143,104,.28)':''}"
+      onclick="tgSpecial(${k.w})">${d?'✓ 已完成':'标记完成'}</button>`;
+  }
+  h += `</div>`;
+  return h;
+}
+function emptyBox(t, s){
+  return `<div class="card"><div class="empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <p>${t}</p>${s?`<p style="margin-top:6px;font-size:12px">${s}</p>`:''}</div></div>`;
+}
+
+/* ============ 英语二词汇（核心 30 List） ============ */
+const WORD_TOTAL_LISTS = 30;      /* 纳入计划的核心词汇 List 数 */
+const WORD_BOOK_LISTS = 56;       /* 词汇书全部 List 数（其余自行学习） */
+
+/* 根据起始日期与每日新学量，推算今天该背的 List 与当前轮次 */
+function wordPosition(){
+  const st = new Date(S.wordStart + 'T00:00:00');
+  const diff = days(st, today0());
+  if(diff < 0) return { started:false, list:0, round:0 };
+  const pos = diff * S.wordDaily;                 /* 累计应推进的 list 数 */
+  const list = Math.floor(pos % WORD_TOTAL_LISTS) + 1;
+  const round = Math.floor(pos / WORD_TOTAL_LISTS) + 1;
+  return { started:true, list, round };
+}
+/* 本轮已完成的 list 数 */
+function wordRoundDone(round){
+  let n = 0;
+  for(let i=1;i<=WORD_TOTAL_LISTS;i++) if((S.words[i]||0) >= round) n++;
+  return n;
+}
+/* 全书累计：完成过的 list 总轮数 */
+function wordTotalDone(){ return Object.values(S.words).reduce((a,b)=>a+b,0); }
+/* 切换某 list 当前轮的完成状态 */
+function tgWord(l){
+  const { round } = wordPosition();
+  const cur = S.words[l]||0;
+  if(cur >= round) S.words[l] = cur-1 === round-1 ? round-1 : cur-1; /* 取消本轮 */
+  else S.words[l] = round;
+  if(S.words[l] <= 0) delete S.words[l];
+  save();
+  const sc = window.scrollY;
+  if($('#p-words').classList.contains('on')) renderWords();
+  if($('#p-today').classList.contains('on')) renderToday();
+  if($('#p-stats').classList.contains('on')) renderStats();
+  window.scrollTo(0, sc);
+}
+
+/* ============ 渲染：单词 ============ */
+function renderWords(){
+  const pos = wordPosition();
+  const rDone = pos.started ? wordRoundDone(pos.round) : 0;
+  $('#wd-sub').textContent = pos.started
+    ? `第 ${pos.round} 轮 · 本轮 ${rDone}/${WORD_TOTAL_LISTS} · 英语二核心词`
+    : `核心 30 List · 尚未开始`;
+
+  /* 顶部统计 + 今日任务 */
+  let html = '';
+  if(!pos.started){
+    html += `<div class="card"><div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M3 8h4M3 12h4"/></svg>
+      <p>词汇计划将于 ${S.wordStart} 开始</p>
+      <p style="margin-top:6px;font-size:12px">可在「设置」中调整起始日期与每日新学量</p></div></div>`;
+  } else {
+    const done = (S.words[pos.list]||0) >= pos.round;
+    html += `<div class="card">
+      <div class="today-hd">
+        <span class="pill ph">第 ${pos.round} 轮</span>
+        <span style="font-size:11.5px;color:var(--txt3);margin-left:auto">每天 ${S.wordDaily} 个新 List</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:13px;margin:4px 0 13px">
+        <div style="font-size:34px;font-weight:800;color:var(--accent);letter-spacing:-1px">List ${pos.list}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600">今日新学任务</div>
+          <div style="font-size:11.5px;color:var(--txt3);margin-top:2px">按 List 顺序滚动推进，学完一轮再来一轮</div>
+        </div>
+      </div>
+      <div class="pbar"><i style="width:${rDone/WORD_TOTAL_LISTS*100}%;background:var(--accent)"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--txt3);margin-top:6px">
+        <span>本轮进度 ${rDone}/${WORD_TOTAL_LISTS}</span><span>${Math.round(rDone/WORD_TOTAL_LISTS*100)}%</span></div>
+      <button class="btn ${done?'':'pri'}" style="margin-top:13px" onclick="tgWord(${pos.list})">
+        ${done?'✓ 今日任务已完成（点击撤销）':'标记 List '+pos.list+' 完成'}</button>
+    </div>`;
+  }
+
+  /* 30 个 List 网格 */
+  const maxRound = Math.max(1, ...Object.values(S.words), pos.round||1);
+  html += `<div class="sec-t">List 总览 · 点击标记当前轮完成</div>
+  <div class="card"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">`;
+  for(let i=1;i<=WORD_TOTAL_LISTS;i++){
+    const r = S.words[i]||0;
+    const doneNow = pos.started && r >= pos.round;
+    const isToday = pos.started && i === pos.list;
+    const bg = doneNow ? 'var(--ok)' : (r>0 ? 'rgba(47,143,104,.14)' : '#fff');
+    const fg = doneNow ? '#fff' : (r>0 ? 'var(--ok)' : 'var(--txt3)');
+    const bd = isToday ? 'border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,110,168,.25)' : 'border-color:var(--line2)';
+    html += `<button onclick="tgWord(${i})" style="position:relative;aspect-ratio:1;border-radius:11px;border:1.5px solid;
+      background:${bg};color:${fg};${bd};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.15s">
+      <span style="font-size:10px;font-weight:700;letter-spacing:.5px">LIST</span>
+      <span style="font-size:16px;font-weight:800">${i}</span>
+      ${r>0?`<span style="position:absolute;top:3px;right:4px;font-size:8.5px;font-weight:800">×${r}</span>`:''}
+    </button>`;
+  }
+  html += `</div>
+    <div style="display:flex;gap:14px;margin-top:12px;font-size:10.5px;color:var(--txt3);flex-wrap:wrap">
+      <span>■ 绿色＝本轮已完成</span><span>□ 淡绿＝历史轮完成</span><span>蓝框＝今日位置</span>
+    </div></div>`;
+
+  /* 说明 */
+  html += `<div class="sec-t">计划说明</div>
+  <div class="card">
+    <div style="font-size:12.5px;color:var(--txt2);line-height:1.75">
+      英语二大纲约 5500 词，本计划按<b style="color:var(--accent)">核心 ${WORD_TOTAL_LISTS} 个 List</b> 推进（每 List 约 180 词），
+      其余 ${WORD_BOOK_LISTS-WORD_TOTAL_LISTS} 个 List（低频/拓展词汇）自行学习，不列入计划与打卡。
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:12px;color:var(--txt3);line-height:1.8">
+      · 推进方式：按 List 顺序每天推进 ${S.wordDaily} 个，30 天滚动一轮<br>
+      · 建议至少完成 3 轮：一轮求全、二轮标记生词、三轮只背生词<br>
+      · 其余 List 可利用碎片时间自行过一遍，不作硬性要求
+    </div>
+  </div>`;
+
+  $('#wd-body').innerHTML = html;
+}
+
+/* ============ 渲染：章节 ============ */
+function renderChapters(){
+  const t = today0(); const nowW = weekOf(t);
+  let html = '';
+  let doneCh = CHAPTERS.filter(c => chapterProgress(c.no)>=1).length;
+  $('#c-sub').textContent = `已完成 ${doneCh} / ${CHAPTER_TOTAL} 个考点 · 点击展开知识点`;
+
+  PHASES.forEach(p => {
+    const list = CHAPTERS.filter(c => c.stage === p.id);
+    if(!list.length) return;
+    html += `<div class="sec-t" style="display:flex;align-items:center;gap:8px;color:var(--txt2)">
+      <span style="width:8px;height:8px;border-radius:3px;background:${p.color};display:inline-block"></span>${p.name}</div>`;
+    list.forEach(c => {
+      const pr = chapterProgress(c.no);
+      const w = c.firstWeek;
+      const [s,e] = weekRange(w);
+      const secs = SECTIONS[c.no] || [];
+      const pv = PREVIEW_SECTIONS[c.no];
+      const secUsed = pv || secs.length;
+
+      html += `<div class="chp" id="chp-${c.no}">
+        <div class="chp-h" onclick="togCh(${c.no})">
+          <div class="chp-no" style="${pr>=1?`background:${p.color}22;color:${p.color}`:''}">${c.no}</div>
+          <div class="chp-t">
+            <div class="chp-nm">${c.name}</div>
+            <div class="chp-meta">第 ${w} 周首次学习 · ${fmt(s)}—${fmt(e)} · ${secUsed} 个知识点</div>
+            <div class="pbar" style="height:5px;margin-top:6px"><i style="width:${pr*100}%;background:${p.color}"></i></div>
+          </div>
+          <div class="tri">▼</div>
+        </div>
+        <div class="chp-body">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px">`;
+      TT.forEach(tp => {
+        const d = pr >= 1;
+        html += `<button class="chip" style="${d?'background:rgba(47,143,104,.13);color:#2f8f68;border-color:rgba(47,143,104,.28)':''}"
+          onclick="tgTask(${w},${c.no},'${tp.k}')">${d?'✓ ':'○ '}${tp.n}</button>`;
+      });
+      html += `</div><div class="subs">`;
+      secs.forEach((x,i) => {
+        const sk = `${c.no}:${i}`;
+        const d = !!S.sections[sk];
+        const dim = (i >= secUsed) ? 'opacity:.45' : '';
+        html += `<div class="sub ${d?'':''}" style="${dim}" onclick="tgSec(${c.no},${i})">
+          <b>第${i+1}节</b><span style="${d?'color:var(--ok);text-decoration:line-through':''};flex:1">${x}</span>
+          <span style="color:${d?'var(--ok)':'var(--txt3)'};font-size:13px">${d?'✓':'○'}</span></div>`;
+      });
+      if(pv) html += `<div style="font-size:11px;color:var(--txt3);margin-top:7px">※ 超前预习阶段仅需通读前 ${pv} 节</div>`;
+      html += `</div></div></div>`;
+    });
+  });
+  $('#c-body').innerHTML = html;
+}
+function togCh(no){
+  const el = document.getElementById('chp-'+no);
+  el.classList.toggle('open');
+}
+function tgSec(ch, i){
+  const k = `${ch}:${i}`;
+  if(S.sections[k]) delete S.sections[k]; else S.sections[k] = 1;
+  save();
+  const open = document.getElementById('chp-'+ch)?.classList.contains('open');
+  renderChapters();
+  if(open) document.getElementById('chp-'+ch)?.classList.add('open');
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ============ 渲染：数据 ============ */
+function renderStats(){
+  const t = today0();
+  const g = globalStats();
+  const nowW = weekOf(t);
+  const totalMin = Object.values(S.logs).reduce((a,b)=>a+b,0);
+  const daysStudied = Object.keys(S.logs).filter(k => S.logs[k] > 0).length;
+  let doneCh = CHAPTERS.filter(c => chapterProgress(c.no)>=1).length;
+  let doneWeeks = WEEKS.filter(k => weekDone(k.w)).length;
+
+  /* 近 7 天 */
+  let week = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(t.getTime()-i*DAY);
+    week.push({d, m:S.logs[ymd(d)]||0});
+  }
+  const maxM = Math.max(60, ...week.map(x=>x.m));
+
+  let html = `
+  <div class="rows">
+    <div class="stat"><div class="stat-v" style="color:var(--accent)">${g.pct}%</div>
+      <div class="stat-k">总进度</div><div class="stat-sub">${g.done}/${g.total} 项任务</div></div>
+    <div class="stat"><div class="stat-v" style="color:var(--ok)">${doneCh}<span style="font-size:14px;color:var(--txt3)">/${CHAPTER_TOTAL}</span></div>
+      <div class="stat-k">完成考点</div><div class="stat-sub">按首次学习周计</div></div>
+    <div class="stat"><div class="stat-v" style="color:var(--warn)">${doneWeeks}<span style="font-size:14px;color:var(--txt3)">/${PLAN_WEEKS}</span></div>
+      <div class="stat-k">完成周数</div><div class="stat-sub">${nowW>=1&&nowW<=PLAN_WEEKS?`当前第 ${nowW} 周`:'—'}</div></div>
+    <div class="stat"><div class="stat-v">${Math.round(totalMin/60)}<span style="font-size:14px;color:var(--txt3)">h</span></div>
+      <div class="stat-k">累计学习</div><div class="stat-sub">${daysStudied} 个学习日</div></div>
+  </div>
+
+  <div class="sec-t">近 7 天学习时长</div>
+  <div class="card">
+    <div style="display:flex;align-items:flex-end;gap:6px;height:110px">
+      ${week.map(x=>`
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+          <span style="font-size:10px;color:${x.m?'var(--txt2)':'var(--txt3)'}">${x.m||''}</span>
+          <div style="width:100%;border-radius:6px 6px 3px 3px;background:${x.m?'linear-gradient(180deg,#5585bd,#3b6ea8)':'#dbe3ee'};
+            height:${Math.max(4, x.m/maxM*82)}%;min-height:4px;transition:.5s"></div>
+          <span style="font-size:10px;color:var(--txt3)">${['日','一','二','三','四','五','六'][x.d.getDay()]}</span>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="sec-t">各阶段进度</div>`;
+
+  /* 词汇统计 */
+  const wpos2 = wordPosition();
+  const wTotal = wordTotalDone();
+  const wR = wpos2.started ? wpos2.round : 1;
+  const wRD = wpos2.started ? wordRoundDone(wpos2.round) : 0;
+  const wDoneLists = Object.keys(S.words).length;
+  html += `<div class="card tight" onclick="go('words')" style="cursor:pointer">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="width:9px;height:9px;border-radius:3px;background:var(--accent);display:inline-block"></span>
+      <span style="font-size:14px;font-weight:700">英语二词汇 · 核心 ${WORD_TOTAL_LISTS} List</span>
+      <span style="margin-left:auto;font-size:14px;font-weight:800;color:var(--accent)">${wpos2.started?`第 ${wpos2.round} 轮`:'未开始'}</span>
+    </div>
+    <div class="pbar" style="margin-top:9px"><i style="width:${wRD/WORD_TOTAL_LISTS*100}%;background:var(--accent)"></i></div>
+    <div style="font-size:11px;color:var(--txt3);margin-top:6px">
+      本轮 ${wRD}/${WORD_TOTAL_LISTS} · 已完成 ${wDoneLists} 个 List · 累计 ${wTotal} List·轮</div>
+  </div>`;
+
+  PHASES.forEach(p => {
+    const st = phaseStats(p);
+    html += `<div class="card tight">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="width:9px;height:9px;border-radius:3px;background:${p.color};display:inline-block"></span>
+        <span style="font-size:14px;font-weight:700">${p.name}</span>
+        <span style="font-size:11px;color:var(--txt3)">第 ${p.weeks[0]}—${p.weeks[1]} 周</span>
+        <span style="margin-left:auto;font-size:14px;font-weight:800;color:${p.color}">${st.pct}%</span>
+      </div>
+      <div class="pbar" style="margin-top:9px"><i style="width:${st.pct}%;background:${p.color}"></i></div>
+      <div style="font-size:11px;color:var(--txt3);margin-top:6px">
+        ${st.done}/${st.total} 项 · 每天 ${p.daily}</div>
+    </div>`;
+  });
+
+  /* 阶段建议 */
+  if(nowW>=1 && nowW<=PLAN_WEEKS){
+    const ph = PHASE_OF_WEEK(nowW);
+    html += `<div class="sec-t">当前阶段建议</div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:8px;color:${ph.color}">${ph.stage}</div>
+        <div style="font-size:12.5px;color:var(--txt2);line-height:1.7">${ph.content}</div>
+        <div class="divider"></div>
+        <div style="font-size:12.5px;color:var(--txt2);line-height:1.7">${ph.tips[S.learner]}</div>
+        <div class="divider"></div>
+        ${ph.books[S.learner].map(b=>`<div style="font-size:12px;color:var(--txt3);line-height:1.75">${b}</div>`).join('')}
+      </div>`;
+  }
+
+  $('#s-body').innerHTML = html;
+}
+
+/* ============ 渲染：设置 ============ */
+function renderSet(){
+  const ph = PHASES;
+  $('#g-body').innerHTML = `
+  <div class="sec-t">学习档案</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0">
+      <span style="color:var(--txt3)">考生类型</span><span>零基础</span></div>
+    <div class="fld" style="margin-bottom:0;padding-top:8px"><label>每日学习目标（分钟）</label>
+      <input type="number" id="m-goal" value="${S.dailyGoal}" min="30" step="15"></div>
+  </div>
+
+  <div class="sec-t">计划周期</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0">
+      <span style="color:var(--txt3)">起始日期</span><span>2026 年 11 月 9 日</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)">
+      <span style="color:var(--txt3)">结束日期</span><span>2027 年 12 月 19 日</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)">
+      <span style="color:var(--txt3)">总周数</span><span>58 周（约 13 个月）</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)">
+      <span style="color:var(--txt3)">覆盖考点</span><span>57 个</span></div>
+    <div class="fc" style="margin-top:12px">面向 MPAcc（会计专硕）初试：199 管理类联考综合（数学 75 + 逻辑 60 + 写作 65）+ 204 英语二（100），初试日预估为 2027 年 12 月 18 日，各周起止日期已自动换算。</div>
+  </div>
+
+  <div class="sec-t">背单词（英语二）</div>
+  <div class="card">
+    <div class="fld"><label>起始日期</label>
+      <input type="date" id="m-wstart" value="${S.wordStart}"></div>
+    <div class="fld" style="margin-bottom:0"><label>每天新学 List 数</label>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0">
+        <span style="color:var(--txt2)">1 个 · 30 天一轮</span><span style="color:var(--txt3)">固定</span></div>
+      <div class="hint">按英语二大纲 5500 词编排为 30 个 List（每 List 约 180 词）；超纲低频词在真题精读中自行积累，不列入打卡。</div>
+    </div>
+  </div>
+
+  <div class="sec-t">数据管理</div>
+  <div class="card">
+    <button class="btn" onclick="exportData()" style="margin-bottom:9px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px">
+        <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>导出学习数据（JSON）</button>
+    <button class="btn" onclick="copyReport()" style="margin-bottom:9px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px">
+        <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>复制学习进度报告</button>
+    <button class="btn dg" onclick="resetAll()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px">
+        <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>清空所有进度</button>
+    <div class="hint" style="margin-top:10px">进度保存在本机浏览器，不上传服务器。换设备时可用导出/导入迁移。</div>
+  </div>
+
+  <div class="sec-t">关于</div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;margin-bottom:7px">备考 · 学习计划助手</div>
+    <div style="font-size:12px;color:var(--txt3);line-height:1.75">
+      MPAcc（会计专硕）：199 管理类联考综合 200 分 + 204 英语二 100 分，58 周 57 个考点。<br>
+      考研词汇：核心 30 个 List 滚轮打卡，其余 List 自行学习。<br>
+      本 App 为个人学习辅助工具，进度数据仅存本地。<br>
+      祝你上岸。
+    </div>
+  </div>`;
+  setTimeout(()=>{
+    const g = $('#m-goal');
+    if(g) g.onchange = () => { S.dailyGoal = Math.max(30, parseInt(g.value)||120); save(); renderToday(); toast('已更新目标'); };
+    const ws = $('#m-wstart');
+    if(ws) ws.onchange = () => { S.wordStart = ws.value || S.wordStart; save(); renderWords(); renderToday(); renderStats(); toast('已更新起始日期'); };
+  }, 0);
+}
+
+/* 导出 / 报告 */
+function exportData(){
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `备考学习进度_${ymd(today0())}.json`;
+  a.click();
+  toast('已导出');
+}
+function copyReport(){
+  const t = today0(); const g = globalStats(); const nowW = weekOf(t);
+  const doneCh = CHAPTERS.filter(c => chapterProgress(c.no)>=1).length;
+  const doneWeeks = WEEKS.filter(k => weekDone(k.w)).length;
+  const totalMin = Object.values(S.logs).reduce((a,b)=>a+b,0);
+  const wp = wordPosition();
+  const txt =
+`【备考学习进度报告】
+统计日期：${ymd(t)}
+
+■ MPAcc 初试（199 管综 + 204 英语二）
+当前进度：第 ${nowW>PLAN_WEEKS?'已完成':nowW} 周 · ${PHASE_OF_WEEK(Math.min(nowW,PLAN_WEEKS)).name}
+总进度：${g.pct}%（${g.done}/${g.total} 项任务）
+完成考点：${doneCh}/${CHAPTER_TOTAL} 个
+完成周数：${doneWeeks}/${PLAN_WEEKS} 周
+累计学习：${Math.round(totalMin/60)} 小时
+距预计考试：${days(t,EXAM)} 天
+
+■ 英语二词汇（核心 30 List）
+${wp.started?`当前：第 ${wp.round} 轮 · 今日 List ${wp.list}（${(S.words[wp.list]||0)>=wp.round?'已完成':'进行中'}）
+本轮进度：${wordRoundDone(wp.round)}/${WORD_TOTAL_LISTS} List`:'尚未开始'}`;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(()=>toast('报告已复制')).catch(()=>{ showModal(`<h3>学习进度报告</h3><div class="rep-b">${esc(txt)}</div><button class="btn pri" style="margin-top:12px" onclick="closeModal()">关闭</button>`); });
+  } else {
+    showModal(`<h3>学习进度报告</h3><div class="rep-b">${esc(txt)}</div><button class="btn pri" style="margin-top:12px" onclick="closeModal()">关闭</button>`);
+  }
+}
+function resetAll(){
+  showModal(`<h3>确认清空？</h3>
+    <div style="font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:16px">
+      将清除全部打卡记录、考点勾选、学习时长和背单词进度，且无法恢复。</div>
+    <div class="row2"><button class="btn" onclick="closeModal()">取消</button>
+    <button class="btn dg" onclick="doReset()">确认清空</button></div>`);
+}
+function doReset(){
+  S = defaults(); save(); closeModal();
+  renderToday(); renderWeeks(); renderWords(); renderChapters(); renderStats(); renderSet();
+  toast('已清空');
+}
+
+/* ============ 弹层 / toast ============ */
+function showModal(html){
+  $('#mbox').innerHTML = `<div class="grab"></div>` + html;
+  $('#modal').classList.add('on');
+}
+function closeModal(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
+
+let toastT;
+function toast(m){
+  const el = $('#toast'); el.textContent = m; el.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('on'), 1700);
+}
+
+/* ============ 导航 ============ */
+const NAVS = [
+  {id:'today',   t:'今日', ic:'<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>'},
+  {id:'weeks',   t:'计划', ic:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>'},
+  {id:'words',   t:'单词', ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M3 8h4M3 12h4M3 16h4M12 8h6M12 12h6M12 16h4"/>'},
+  {id:'chapters',t:'考点', ic:'<path d="M4 5a2 2 0 012-2h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M9 7h6M9 11h6M9 15h3"/>'},
+  {id:'stats',   t:'数据', ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+  {id:'set',     t:'设置', ic:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1A1.6 1.6 0 007 19.4l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 003 13.9H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 7L4.5 7a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1.3z"/>'}
+];
+function renderNav(){
+  $('#nav').innerHTML = NAVS.map(n=>`
+    <button class="nv ${n.id==='today'?'on':''}" data-p="${n.id}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${n.ic}</svg>
+      <span>${n.t}</span></button>`).join('');
+  $('#nav').querySelectorAll('.nv').forEach(b=>{
+    b.onclick = () => go(b.dataset.p);
+  });
+}
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nv').forEach(x=>x.classList.remove('on'));
+  $('#p-'+p).classList.add('on');
+  document.querySelector(`.nv[data-p="${p}"]`)?.classList.add('on');
+  if(p==='today') renderToday();
+  if(p==='weeks') renderWeeks();
+  if(p==='words') renderWords();
+  if(p==='chapters') renderChapters();
+  if(p==='stats') renderStats();
+  if(p==='set') renderSet();
+  window.scrollTo(0,0);
+}
+
+/* 周筛选 */
+document.addEventListener('click', e => {
+  const b = e.target.closest('#w-filter button');
+  if(b){
+    document.querySelectorAll('#w-filter button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    renderWeeks(b.dataset.f);
+  }
+});
+
+/* ============ 启动 ============ */
+renderNav();
+renderToday();
+renderWeeks();
+renderWords();
+renderChapters();
+renderStats();
+renderSet();
+
+/* PWA：仅在 http(s) 环境注册 Service Worker（file:// 打开时自动跳过） */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+/* 日期变化时刷新（跨天自动更新） */
+let lastDay = ymd(today0());
+setInterval(()=>{
+  const d = ymd(today0());
+  if(d !== lastDay){ lastDay = d; renderToday(); renderWeeks(); }
+}, 60000);
+
+/* 防止双击缩放 */
+let lastTap = 0;
+document.addEventListener('touchend', e => {
+  const n = Date.now();
+  if(n - lastTap < 300) e.preventDefault();
+  lastTap = n;
+}, {passive:false});
+</script>
+</body>
+</html>
