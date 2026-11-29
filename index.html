@@ -225,7 +225,7 @@ input,textarea,select{font-family:inherit;font-size:15px}
   <!-- ============ 周计划 ============ -->
   <div class="page" id="p-weeks">
     <div class="hd">
-      <div class="hd-top"><div><h1>学习计划</h1><div class="sub" id="w-sub">58 周 · 57 考点 · 4 阶段</div></div></div>
+      <div class="hd-top"><div><h1>学习计划</h1><div class="sub" id="w-sub">58 周 · 41 个考点（管综）· 4 阶段</div></div></div>
     </div>
     <div id="w-filter" class="seg" style="margin-bottom:14px">
       <button data-f="all" class="on">全部</button>
@@ -242,14 +242,6 @@ input,textarea,select{font-family:inherit;font-size:15px}
       <div class="hd-top"><div><h1>考点进度</h1><div class="sub" id="c-sub"></div></div></div>
     </div>
     <div id="c-body"></div>
-  </div>
-
-  <!-- ============ 单词 ============ -->
-  <div class="page" id="p-words">
-    <div class="hd">
-      <div class="hd-top"><div><h1>英语二词汇</h1><div class="sub" id="wd-sub"></div></div></div>
-    </div>
-    <div id="wd-body"></div>
   </div>
 
   <!-- ============ 数据 ============ -->
@@ -277,30 +269,30 @@ input,textarea,select{font-family:inherit;font-size:15px}
 
 <script>
 /* ============ 内嵌数据：MPAcc（会计专硕）备考计划 ============ */
-/* 初试：199 管理类联考综合（数学 75 + 逻辑 60 + 写作 65）+ 204 英语二（100），总分 300 */
+/* 初试：199 管理类联考综合（数学 75 + 逻辑 60 + 写作 65，满分 200）+ 204 英语二（100）；英语复习由外部软件管理，本 App 只跟踪管综 */
 const PLAN_WEEKS = 57;
-const CHAPTER_TOTAL = 57;
+const CHAPTER_TOTAL = 41;
 const PHASES = [
-  {id:0,name:'基础打底',stage:'基础阶段',weeks:[1,21],daily:'2—2.5 小时',method:'数学专题精讲 + 逻辑形式推理 + 英语词汇与长难句',color:'#3b6ea8',
-   content:'数学四大板块（算术/代数/几何/数据分析）系统过一遍；逻辑打通形式推理；英语二 5500 词完成首轮，开始长难句拆解。',
-   tips:{zero:'零基础/跨考：数学从算术、代数起步，先把公式推导和运算速度练熟；逻辑不追求速度，先建立"把文字翻译成符号"的习惯；英语每天固定 1 个 List + 2 句长难句，不要断。',
-         base:'有基础：数学跳过基础运算直接攻易错题型（条件充分性判断）；逻辑主攻假言命题与综合推理；英语主攻精读与长难句。'},
-   books:{zero:['【教材】数学分册 + 逻辑分册（机工版 / 老吕系列均可）','【课程】基础班（数学、逻辑）','【资料】英语二真题 2010 年起，留到真题阶段再动'],
-          base:['【教材】数学分册 + 逻辑分册','【课程】基础班（重点章节跳听）','【资料】英语二真题 + 词汇书（按 List 推进）']}},
-  {id:1,name:'强化提升',stage:'强化阶段',weeks:[22,37],daily:'3 小时',method:'写作两大题型立模板 + 英语阅读按题型专项 + 数学逻辑专题刷题',color:'#3d7f94',
-   content:'论证有效性分析与论说文建立写作框架；英语阅读按细节/推断/主旨/词义四类专项突破；数学逻辑按专题集中刷题，形成错题本。',
+  {id:0,name:'基础打底',stage:'基础阶段',weeks:[1,21],daily:'2—2.5 小时',method:'数学专题精讲 + 逻辑形式推理（英语二复习在外部软件管理）',color:'#3b6ea8',
+   content:'数学四大板块（算术/代数/几何/数据分析）系统过一遍；逻辑打通形式推理。',
+   tips:{zero:'零基础/跨考：数学从算术、代数起步，先把公式推导和运算速度练熟；逻辑不追求速度，先建立"把文字翻译成符号"的习惯。',
+         base:'有基础：数学跳过基础运算直接攻易错题型（条件充分性判断）；逻辑主攻假言命题与综合推理。'},
+   books:{zero:['【教材】数学分册 + 逻辑分册（机工版 / 老吕系列均可）','【课程】基础班（数学、逻辑）'],
+          base:['【教材】数学分册 + 逻辑分册','【课程】基础班（重点章节跳听）']}},
+  {id:1,name:'强化提升',stage:'强化阶段',weeks:[22,37],daily:'3 小时',method:'写作两大题型立模板 + 数学逻辑专题刷题',color:'#3d7f94',
+   content:'论证有效性分析与论说文建立写作框架；数学逻辑按专题集中刷题，形成错题本。',
    tips:{zero:'零基础/跨考：写作先背结构再动笔，前 3 篇允许"套模板"，第 4 篇开始脱稿；数学逻辑按专题刷，一题一复盘，错题必须写错因。',
          base:'有基础：写作直接上真题，找研友或批改服务互评；数学逻辑限时刷题，重点练条件充分性判断和综合推理。'},
-   books:{zero:['【教材】写作分册','【课程】强化班（数学、逻辑、写作）','【资料】英语二真题阅读 + 数学逻辑专项题库'],
+   books:{zero:['【教材】写作分册','【课程】强化班（数学、逻辑、写作）','【资料】数学逻辑专项题库'],
           base:['【教材】写作分册 + 真题范文','【课程】强化班','【资料】专项题库 + 错题本']}},
   {id:2,name:'真题实战',stage:'真题阶段',weeks:[38,49],daily:'3—3.5 小时',method:'成套限时训练 + 逐题复盘',color:'#b8811f',
-   content:'管综与英语二真题按年份成套限时完成：管综 3 小时、英语二 3 小时，做完当天复盘，错题进错题本。',
+   content:'管综真题按年份成套限时完成：管综 3 小时，做完当天复盘，错题进错题本。',
    tips:{zero:'零基础/跨考：先按年份顺序做，不追求分数，重点是把"做不完"变成"做得完"；每套卷复盘时间不少于做题时间的一半。',
          base:'有基础：严格掐时间，管综按"数学 60 分钟 / 逻辑 50 分钟 / 写作 60 分钟"分配，练取舍。'},
-   books:{zero:['【资料】管综真题（2013 起）+ 英语二真题（2010 起）','【工具】答题卡 + 计时器'],
-          base:['【资料】管综真题 + 英语二真题','【工具】答题卡 + 计时器']}},
+   books:{zero:['【资料】管综真题（2013 起）','【工具】答题卡 + 计时器'],
+          base:['【资料】管综真题','【工具】答题卡 + 计时器']}},
   {id:3,name:'冲刺模考',stage:'冲刺阶段',weeks:[50,58],daily:'3 小时',method:'全真模考 + 作文定稿 + 错题回炉',color:'#6d5a9e',
-   content:'每周 1—2 套全真模考，严格按考试时间（上午 8:30—11:30 管综，下午 14:00—17:00 英语二）；作文模板定稿并背熟素材。',
+   content:'每周 1—2 套管综全真模考，严格按考试时间（上午 8:30—11:30）；作文模板定稿并背熟素材。',
    tips:{zero:'零基础/跨考：模考后只做一件事——把错题归类，不再碰新题；作文背自己写过的版本，不要临场换模板。',
          base:'有基础：模考重点练时间分配和心态，写作追求稳定 25+，不必追求满分。'},
    books:{zero:['【资料】模拟卷 6—8 套 + 近年真题','【工具】答题卡、计时器'],
@@ -341,54 +333,38 @@ const CHAPTERS = [
   {no:31,name:'【写作】论说文：结构与分论点',stage:1,firstWeek:27},
   {no:32,name:'【写作】论说文：论据素材',stage:1,firstWeek:28},
   {no:33,name:'【写作】论说文：真题演练与批改',stage:1,firstWeek:29},
-  {no:34,name:'【英语】词汇一轮：List 1—15',stage:0,firstWeek:2},
-  {no:35,name:'【英语】词汇一轮：List 16—30',stage:0,firstWeek:4},
-  {no:36,name:'【英语】长难句与语法基础',stage:0,firstWeek:6},
-  {no:37,name:'【英语】阅读：细节题',stage:0,firstWeek:11},
-  {no:38,name:'【英语】阅读：推断题',stage:0,firstWeek:16},
-  {no:39,name:'【英语】阅读：主旨与态度题',stage:0,firstWeek:17},
-  {no:40,name:'【英语】阅读：词义句意题',stage:0,firstWeek:18},
-  {no:41,name:'【英语】新题型',stage:0,firstWeek:19},
-  {no:42,name:'【英语】完形填空',stage:0,firstWeek:20},
-  {no:43,name:'【英语】翻译：英译汉',stage:1,firstWeek:30},
-  {no:44,name:'【英语】小作文：书信与通知',stage:1,firstWeek:31},
-  {no:45,name:'【英语】大作文：图表作文',stage:1,firstWeek:32},
   {no:46,name:'【真题】管综套卷 2013—2015',stage:2,firstWeek:38},
   {no:47,name:'【真题】管综套卷 2016—2018',stage:2,firstWeek:40},
   {no:48,name:'【真题】管综套卷 2019—2022',stage:2,firstWeek:42},
-  {no:49,name:'【真题】英语二 2010—2013',stage:2,firstWeek:44},
-  {no:50,name:'【真题】英语二 2014—2017',stage:2,firstWeek:46},
-  {no:51,name:'【真题】英语二 2018—2021',stage:2,firstWeek:48},
   {no:52,name:'【真题】近三年全套 2022—2024',stage:3,firstWeek:50},
   {no:53,name:'【模考】管综全真模考',stage:3,firstWeek:52},
-  {no:54,name:'【模考】英语二全真模考',stage:3,firstWeek:54},
   {no:55,name:'【冲刺】错题复盘与考点串讲',stage:3,firstWeek:56},
   {no:56,name:'【冲刺】写作模板定稿与素材背诵',stage:3,firstWeek:57},
   {no:57,name:'【冲刺】考前一周调整',stage:3,firstWeek:58},
 ];
 
 const WEEKS = [
-  {w:1,ch:[],label:'启动周：确定目标院校与目标分数（管综 150+ / 英语二 70+）；备齐数学分册、逻辑分册、写作分册与英语二真题；把每天固定学习时段写进日程',special:'review'},
-  {w:2,ch:[1,12,34]},
-  {w:3,ch:[2,13,34]},
-  {w:4,ch:[3,14,35]},
-  {w:5,ch:[4,15,35]},
-  {w:6,ch:[5,16,36]},
+  {w:1,ch:[],label:'启动周：确定目标院校与目标分数（管综 150+）；备齐数学分册、逻辑分册、写作分册；把每天固定学习时段写进日程',special:'review'},
+  {w:2,ch:[1,12]},
+  {w:3,ch:[2,13]},
+  {w:4,ch:[3,14]},
+  {w:5,ch:[4,15]},
+  {w:6,ch:[5,16]},
   {w:7,ch:[6,17]},
   {w:8,ch:[7,18]},
   {w:9,ch:[8,19]},
   {w:10,ch:[9,20]},
-  {w:11,ch:[10,21,37]},
-  {w:12,ch:[11,22,37]},
+  {w:11,ch:[10,21]},
+  {w:12,ch:[11,22]},
   {w:13,ch:[23]},
   {w:14,ch:[24]},
   {w:15,ch:[25]},
-  {w:16,ch:[38]},
-  {w:17,ch:[39]},
-  {w:18,ch:[40]},
-  {w:19,ch:[41]},
-  {w:20,ch:[42]},
-  {w:21,ch:[],label:'基础阶段收尾：数学/逻辑/英语三科阶段测试，整理错题本，找出薄弱专题',special:'review'},
+  {w:16,ch:[],label:'机动周（英语在外部软件打卡）：管综错题回炉',special:'review'},
+  {w:17,ch:[],label:'机动周：逻辑综合推理加练',special:'review'},
+  {w:18,ch:[],label:'机动周：数学条件充分性判断专项',special:'review'},
+  {w:19,ch:[],label:'机动周：数学套题限时训练',special:'review'},
+  {w:20,ch:[],label:'机动周：基础阶段查漏补缺',special:'review'},
+  {w:21,ch:[],label:'基础阶段收尾：数学/逻辑阶段测试，整理错题本，找出薄弱专题',special:'review'},
   {w:22,ch:[26]},
   {w:23,ch:[27]},
   {w:24,ch:[28]},
@@ -397,32 +373,32 @@ const WEEKS = [
   {w:27,ch:[31]},
   {w:28,ch:[32]},
   {w:29,ch:[33]},
-  {w:30,ch:[43]},
-  {w:31,ch:[44]},
-  {w:32,ch:[45]},
+  {w:30,ch:[],label:'机动周（英语在外部软件打卡）：数学易错专题二刷',special:'review'},
+  {w:31,ch:[],label:'机动周：逻辑套题加练',special:'review'},
+  {w:32,ch:[],label:'机动周：写作素材积累与仿写',special:'review'},
   {w:33,ch:[],label:'强化回顾：数学错题二刷（按专题，条件充分性判断重点）',special:'review'},
   {w:34,ch:[],label:'强化回顾：逻辑套题限时训练（60 分钟 30 题）',special:'review'},
-  {w:35,ch:[],label:'强化回顾：英语阅读二刷 + 长难句复训',special:'review'},
+  {w:35,ch:[],label:'强化回顾：数学错题二刷 + 逻辑限时训练',special:'review'},
   {w:36,ch:[],label:'写作批改周：论证有效性分析 2 篇 + 论说文 2 篇',special:'review'},
-  {w:37,ch:[],label:'阶段测评：管综 + 英语二各一套（全真模拟，掐时间）',special:'review'},
+  {w:37,ch:[],label:'阶段测评：管综一套（全真模拟，掐时间）',special:'review'},
   {w:38,ch:[46],focus:'管综 3 小时成套，先保正确率再提速度'},
   {w:39,ch:[46]},
   {w:40,ch:[47]},
   {w:41,ch:[47]},
   {w:42,ch:[48],focus:'写作两篇必须在 60 分钟内完成'},
   {w:43,ch:[48]},
-  {w:44,ch:[49],focus:'英语二 3 小时成套，阅读逐句精译'},
-  {w:45,ch:[49]},
-  {w:46,ch:[50]},
-  {w:47,ch:[50]},
-  {w:48,ch:[51]},
-  {w:49,ch:[51]},
+  {w:44,ch:[],label:'机动周：管综真题加练（英语真题按外部计划推进）',special:'review'},
+  {w:45,ch:[],label:'机动周：管综真题逐题复盘',special:'review'},
+  {w:46,ch:[],label:'机动周：管综真题复盘回炉',special:'review'},
+  {w:47,ch:[],label:'机动周：数学/逻辑薄弱专题二刷',special:'review'},
+  {w:48,ch:[],label:'机动周：管综综合推理专项',special:'review'},
+  {w:49,ch:[],label:'机动周：管综限时套题',special:'review'},
   {w:50,ch:[52],focus:'近三年真题最接近今年命题风格，务必精做'},
   {w:51,ch:[52]},
   {w:52,ch:[53],focus:'严格按考试时间：上午 8:30—11:30'},
   {w:53,ch:[53]},
-  {w:54,ch:[54],focus:'严格按考试时间：下午 14:00—17:00'},
-  {w:55,ch:[54]},
+  {w:54,ch:[],label:'机动周：管综加练模考（英语二模考按外部计划）',special:'review'},
+  {w:55,ch:[],label:'机动周：模考复盘与查漏',special:'review'},
   {w:56,ch:[55]},
   {w:57,ch:[56],focus:'定稿后只背自己的版本，不再换模板'},
   {w:58,ch:[57],focus:'考前三天只回顾，不做新题'}
@@ -462,28 +438,12 @@ const SECTIONS = {
   31:['五段式结构','分论点切分方法','段落展开（例证、理证）','首尾呼应'],
   32:['管理与经济类素材','社会热点类素材','人物事例类素材','素材化用与压缩'],
   33:['真题成文（35 分钟）','卷面与字数','批改反馈修改','形成个人模板'],
-  34:['高频核心词 1—15 单元','词根词缀记忆','熟词僻义','每日复盘机制'],
-  35:['核心词 16—30 单元','易混词辨析','真题高频搭配','二刷标记法'],
-  36:['句子主干识别','三大从句','非谓语动词','特殊句式（倒装、强调）'],
-  37:['定位技巧','同义替换','干扰项特征','真题精读 4 篇/周'],
-  38:['推理边界','段落逻辑关系','作者隐含态度','真题精读 4 篇/周'],
-  39:['文章结构识别','主旨句位置','态度词感情色彩','真题精读 4 篇/周'],
-  40:['上下文线索','指代关系','长句拆解','真题精读 4 篇/周'],
-  41:['小标题匹配','多项对应','段落主题句提取','真题演练'],
-  42:['逻辑关系词','固定搭配','上下文复现','真题演练 2 篇/周'],
-  43:['拆分与重组','被动语态转换','定语从句处理','真题翻译 2010—2021'],
-  44:['书信格式与称呼','建议信/感谢信/道歉信','通知与告示','模板与个性化'],
-  45:['图表描述句式','数据对比表达','原因分析段','趋势预测与结论'],
   46:['2013 年管综全卷','2014 年管综全卷','2015 年管综全卷','逐题复盘与错因归类'],
   47:['2016 年管综全卷','2017 年管综全卷','2018 年管综全卷','时间分配优化'],
   48:['2019—2020 年管综','2021—2022 年管综','写作双篇限时','错题本回炉'],
-  49:['2010—2011 年','2012—2013 年','阅读逐句精译','生词与长难句归档'],
-  50:['2014—2015 年','2016—2017 年','翻译与写作成套','作文对照范文'],
-  51:['2018—2019 年','2020—2021 年','严格 3 小时成套','错题二刷'],
   52:['2022 年全套','2023 年全套','2024 年全套','命题趋势总结'],
   53:['模考一（严格 8:30—11:30）','模考二','模考三','分数曲线与薄弱板块定位'],
-  54:['模考一（严格 14:00—17:00）','模考二','模考三','阅读正确率曲线'],
-  55:['数学错题二刷','逻辑错题二刷','英语错题回看','高频考点清单'],
+  55:['数学错题二刷','逻辑错题二刷','管综高频考点串讲','冲刺清单核对'],
   56:['论证有效性分析定稿','论说文定稿','万能素材 10 条','默写与限时成文'],
   57:['真题回顾（不碰新题）','证件与考场踩点','作息调整到考试节奏','心态与答题策略'],
 };
@@ -534,18 +494,14 @@ function defaults(){
     sections: {},                    /* "ch:i" -> 1 */
     notes: [],                       /* {id,ch,txt,ts} */
     logs: {},                        /* "2026-10-03" -> 分钟 */
-    words: {},                       /* listIdx(1-30) -> 已完成轮数 */
-    wordStart: '2026-11-09',         /* 背单词起始日期（默认与计划同步启动） */
-    wordDaily: 1                     /* 每天新学 list 数：1 | 2 */
   };
 }
 function load(){
   try{
     const r = localStorage.getItem(KEY);
     const s = r ? Object.assign(defaults(), JSON.parse(r)) : defaults();
-    /* 固定配置：考生类型=零基础，每天新学 1 个 List（30 天/轮） */
+    /* 固定配置：考生类型=零基础 */
     s.learner = 'zero';
-    s.wordDaily = 1;
     return s;
   }catch(e){ return defaults(); }
 }
@@ -714,32 +670,6 @@ function renderToday(){
     taskHtml += `</div>`;
   }
 
-  /* 今日单词 */
-  const wpos = wordPosition();
-  let wordHtml = '';
-  if(wpos.started){
-    const wDone = (S.words[wpos.list]||0) >= wpos.round;
-    const rDone = wordRoundDone(wpos.round);
-    wordHtml = `<div class="card" onclick="go('words')" style="cursor:pointer">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div style="width:46px;height:46px;min-width:46px;border-radius:13px;background:${wDone?'var(--ok)':'rgba(59,110,168,.12)'};
-          color:${wDone?'#fff':'var(--accent)'};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1">
-          <span style="font-size:8.5px;font-weight:800;letter-spacing:.5px">LIST</span>
-          <span style="font-size:16px;font-weight:800">${wpos.list}</span>
-        </div>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:7px">
-            <span style="font-size:14px;font-weight:700">今日单词</span>
-            <span class="pill ph">第 ${wpos.round} 轮</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--txt3);margin-top:3px">
-            本轮 ${rDone}/${WORD_TOTAL_LISTS} · ${wDone?'已完成 ✓':'待完成'}</div>
-        </div>
-        <div class="ck ${wDone?'done':''}" style="pointer-events:none"></div>
-      </div>
-    </div>`;
-  }
-
   /* 学习时长打卡 */
   const tk = ymd(t);
   const mins = S.logs[tk] || 0;
@@ -760,7 +690,7 @@ function renderToday(){
     </div>
   </div>`;
 
-  $('#t-body').innerHTML = cdHtml + taskHtml + wordHtml + logHtml;
+  $('#t-body').innerHTML = cdHtml + taskHtml + logHtml;
 }
 
 /* ============ 交互 ============ */
@@ -910,121 +840,6 @@ function emptyBox(t, s){
     <p>${t}</p>${s?`<p style="margin-top:6px;font-size:12px">${s}</p>`:''}</div></div>`;
 }
 
-/* ============ 英语二词汇（核心 30 List） ============ */
-const WORD_TOTAL_LISTS = 30;      /* 纳入计划的核心词汇 List 数 */
-const WORD_BOOK_LISTS = 56;       /* 词汇书全部 List 数（其余自行学习） */
-
-/* 根据起始日期与每日新学量，推算今天该背的 List 与当前轮次 */
-function wordPosition(){
-  const st = new Date(S.wordStart + 'T00:00:00');
-  const diff = days(st, today0());
-  if(diff < 0) return { started:false, list:0, round:0 };
-  const pos = diff * S.wordDaily;                 /* 累计应推进的 list 数 */
-  const list = Math.floor(pos % WORD_TOTAL_LISTS) + 1;
-  const round = Math.floor(pos / WORD_TOTAL_LISTS) + 1;
-  return { started:true, list, round };
-}
-/* 本轮已完成的 list 数 */
-function wordRoundDone(round){
-  let n = 0;
-  for(let i=1;i<=WORD_TOTAL_LISTS;i++) if((S.words[i]||0) >= round) n++;
-  return n;
-}
-/* 全书累计：完成过的 list 总轮数 */
-function wordTotalDone(){ return Object.values(S.words).reduce((a,b)=>a+b,0); }
-/* 切换某 list 当前轮的完成状态 */
-function tgWord(l){
-  const { round } = wordPosition();
-  const cur = S.words[l]||0;
-  if(cur >= round) S.words[l] = cur-1 === round-1 ? round-1 : cur-1; /* 取消本轮 */
-  else S.words[l] = round;
-  if(S.words[l] <= 0) delete S.words[l];
-  save();
-  const sc = window.scrollY;
-  if($('#p-words').classList.contains('on')) renderWords();
-  if($('#p-today').classList.contains('on')) renderToday();
-  if($('#p-stats').classList.contains('on')) renderStats();
-  window.scrollTo(0, sc);
-}
-
-/* ============ 渲染：单词 ============ */
-function renderWords(){
-  const pos = wordPosition();
-  const rDone = pos.started ? wordRoundDone(pos.round) : 0;
-  $('#wd-sub').textContent = pos.started
-    ? `第 ${pos.round} 轮 · 本轮 ${rDone}/${WORD_TOTAL_LISTS} · 英语二核心词`
-    : `核心 30 List · 尚未开始`;
-
-  /* 顶部统计 + 今日任务 */
-  let html = '';
-  if(!pos.started){
-    html += `<div class="card"><div class="empty">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M3 8h4M3 12h4"/></svg>
-      <p>词汇计划将于 ${S.wordStart} 开始</p>
-      <p style="margin-top:6px;font-size:12px">可在「设置」中调整起始日期与每日新学量</p></div></div>`;
-  } else {
-    const done = (S.words[pos.list]||0) >= pos.round;
-    html += `<div class="card">
-      <div class="today-hd">
-        <span class="pill ph">第 ${pos.round} 轮</span>
-        <span style="font-size:11.5px;color:var(--txt3);margin-left:auto">每天 ${S.wordDaily} 个新 List</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:13px;margin:4px 0 13px">
-        <div style="font-size:34px;font-weight:800;color:var(--accent);letter-spacing:-1px">List ${pos.list}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:13px;font-weight:600">今日新学任务</div>
-          <div style="font-size:11.5px;color:var(--txt3);margin-top:2px">按 List 顺序滚动推进，学完一轮再来一轮</div>
-        </div>
-      </div>
-      <div class="pbar"><i style="width:${rDone/WORD_TOTAL_LISTS*100}%;background:var(--accent)"></i></div>
-      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--txt3);margin-top:6px">
-        <span>本轮进度 ${rDone}/${WORD_TOTAL_LISTS}</span><span>${Math.round(rDone/WORD_TOTAL_LISTS*100)}%</span></div>
-      <button class="btn ${done?'':'pri'}" style="margin-top:13px" onclick="tgWord(${pos.list})">
-        ${done?'✓ 今日任务已完成（点击撤销）':'标记 List '+pos.list+' 完成'}</button>
-    </div>`;
-  }
-
-  /* 30 个 List 网格 */
-  const maxRound = Math.max(1, ...Object.values(S.words), pos.round||1);
-  html += `<div class="sec-t">List 总览 · 点击标记当前轮完成</div>
-  <div class="card"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">`;
-  for(let i=1;i<=WORD_TOTAL_LISTS;i++){
-    const r = S.words[i]||0;
-    const doneNow = pos.started && r >= pos.round;
-    const isToday = pos.started && i === pos.list;
-    const bg = doneNow ? 'var(--ok)' : (r>0 ? 'rgba(47,143,104,.14)' : '#fff');
-    const fg = doneNow ? '#fff' : (r>0 ? 'var(--ok)' : 'var(--txt3)');
-    const bd = isToday ? 'border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,110,168,.25)' : 'border-color:var(--line2)';
-    html += `<button onclick="tgWord(${i})" style="position:relative;aspect-ratio:1;border-radius:11px;border:1.5px solid;
-      background:${bg};color:${fg};${bd};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.15s">
-      <span style="font-size:10px;font-weight:700;letter-spacing:.5px">LIST</span>
-      <span style="font-size:16px;font-weight:800">${i}</span>
-      ${r>0?`<span style="position:absolute;top:3px;right:4px;font-size:8.5px;font-weight:800">×${r}</span>`:''}
-    </button>`;
-  }
-  html += `</div>
-    <div style="display:flex;gap:14px;margin-top:12px;font-size:10.5px;color:var(--txt3);flex-wrap:wrap">
-      <span>■ 绿色＝本轮已完成</span><span>□ 淡绿＝历史轮完成</span><span>蓝框＝今日位置</span>
-    </div></div>`;
-
-  /* 说明 */
-  html += `<div class="sec-t">计划说明</div>
-  <div class="card">
-    <div style="font-size:12.5px;color:var(--txt2);line-height:1.75">
-      英语二大纲约 5500 词，本计划按<b style="color:var(--accent)">核心 ${WORD_TOTAL_LISTS} 个 List</b> 推进（每 List 约 180 词），
-      其余 ${WORD_BOOK_LISTS-WORD_TOTAL_LISTS} 个 List（低频/拓展词汇）自行学习，不列入计划与打卡。
-    </div>
-    <div class="divider"></div>
-    <div style="font-size:12px;color:var(--txt3);line-height:1.8">
-      · 推进方式：按 List 顺序每天推进 ${S.wordDaily} 个，30 天滚动一轮<br>
-      · 建议至少完成 3 轮：一轮求全、二轮标记生词、三轮只背生词<br>
-      · 其余 List 可利用碎片时间自行过一遍，不作硬性要求
-    </div>
-  </div>`;
-
-  $('#wd-body').innerHTML = html;
-}
-
 /* ============ 渲染：章节 ============ */
 function renderChapters(){
   const t = today0(); const nowW = weekOf(t);
@@ -1136,23 +951,6 @@ function renderStats(){
 
   <div class="sec-t">各阶段进度</div>`;
 
-  /* 词汇统计 */
-  const wpos2 = wordPosition();
-  const wTotal = wordTotalDone();
-  const wR = wpos2.started ? wpos2.round : 1;
-  const wRD = wpos2.started ? wordRoundDone(wpos2.round) : 0;
-  const wDoneLists = Object.keys(S.words).length;
-  html += `<div class="card tight" onclick="go('words')" style="cursor:pointer">
-    <div style="display:flex;align-items:center;gap:8px">
-      <span style="width:9px;height:9px;border-radius:3px;background:var(--accent);display:inline-block"></span>
-      <span style="font-size:14px;font-weight:700">英语二词汇 · 核心 ${WORD_TOTAL_LISTS} List</span>
-      <span style="margin-left:auto;font-size:14px;font-weight:800;color:var(--accent)">${wpos2.started?`第 ${wpos2.round} 轮`:'未开始'}</span>
-    </div>
-    <div class="pbar" style="margin-top:9px"><i style="width:${wRD/WORD_TOTAL_LISTS*100}%;background:var(--accent)"></i></div>
-    <div style="font-size:11px;color:var(--txt3);margin-top:6px">
-      本轮 ${wRD}/${WORD_TOTAL_LISTS} · 已完成 ${wDoneLists} 个 List · 累计 ${wTotal} List·轮</div>
-  </div>`;
-
   PHASES.forEach(p => {
     const st = phaseStats(p);
     html += `<div class="card tight">
@@ -1206,19 +1004,8 @@ function renderSet(){
     <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)">
       <span style="color:var(--txt3)">总周数</span><span>58 周（约 13 个月）</span></div>
     <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)">
-      <span style="color:var(--txt3)">覆盖考点</span><span>57 个</span></div>
-    <div class="fc" style="margin-top:12px">面向 MPAcc（会计专硕）初试：199 管理类联考综合（数学 75 + 逻辑 60 + 写作 65）+ 204 英语二（100），初试日预估为 2027 年 12 月 18 日，各周起止日期已自动换算。</div>
-  </div>
-
-  <div class="sec-t">背单词（英语二）</div>
-  <div class="card">
-    <div class="fld"><label>起始日期</label>
-      <input type="date" id="m-wstart" value="${S.wordStart}"></div>
-    <div class="fld" style="margin-bottom:0"><label>每天新学 List 数</label>
-      <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0">
-        <span style="color:var(--txt2)">1 个 · 30 天一轮</span><span style="color:var(--txt3)">固定</span></div>
-      <div class="hint">按英语二大纲 5500 词编排为 30 个 List（每 List 约 180 词）；超纲低频词在真题精读中自行积累，不列入打卡。</div>
-    </div>
+      <span style="color:var(--txt3)">覆盖考点</span><span>41 个（管综）</span></div>
+    <div class="fc" style="margin-top:12px">面向 MPAcc（会计专硕）初试：199 管理类联考综合（数学 75 + 逻辑 60 + 写作 65，满分 200）+ 204 英语二（100，复习由外部软件管理），初试日预估为 2027 年 12 月 18 日，各周起止日期已自动换算。</div>
   </div>
 
   <div class="sec-t">数据管理</div>
@@ -1239,8 +1026,8 @@ function renderSet(){
   <div class="card">
     <div style="font-size:13px;font-weight:700;margin-bottom:7px">备考 · 学习计划助手</div>
     <div style="font-size:12px;color:var(--txt3);line-height:1.75">
-      MPAcc（会计专硕）：199 管理类联考综合 200 分 + 204 英语二 100 分，58 周 57 个考点。<br>
-      考研词汇：核心 30 个 List 滚轮打卡，其余 List 自行学习。<br>
+      MPAcc（会计专硕）：199 管理类联考综合（数学+逻辑+写作），58 周 41 个考点。<br>
+      英语二复习由外部软件管理，本 App 不再安排英语内容。<br>
       本 App 为个人学习辅助工具，进度数据仅存本地。<br>
       祝你上岸。
     </div>
@@ -1248,8 +1035,6 @@ function renderSet(){
   setTimeout(()=>{
     const g = $('#m-goal');
     if(g) g.onchange = () => { S.dailyGoal = Math.max(30, parseInt(g.value)||120); save(); renderToday(); toast('已更新目标'); };
-    const ws = $('#m-wstart');
-    if(ws) ws.onchange = () => { S.wordStart = ws.value || S.wordStart; save(); renderWords(); renderToday(); renderStats(); toast('已更新起始日期'); };
   }, 0);
 }
 
@@ -1267,22 +1052,18 @@ function copyReport(){
   const doneCh = CHAPTERS.filter(c => chapterProgress(c.no)>=1).length;
   const doneWeeks = WEEKS.filter(k => weekDone(k.w)).length;
   const totalMin = Object.values(S.logs).reduce((a,b)=>a+b,0);
-  const wp = wordPosition();
   const txt =
 `【备考学习进度报告】
 统计日期：${ymd(t)}
 
-■ MPAcc 初试（199 管综 + 204 英语二）
+■ MPAcc 初试 · 管综（英语二由外部软件管理）
 当前进度：第 ${nowW>PLAN_WEEKS?'已完成':nowW} 周 · ${PHASE_OF_WEEK(Math.min(nowW,PLAN_WEEKS)).name}
 总进度：${g.pct}%（${g.done}/${g.total} 项任务）
 完成考点：${doneCh}/${CHAPTER_TOTAL} 个
 完成周数：${doneWeeks}/${PLAN_WEEKS} 周
 累计学习：${Math.round(totalMin/60)} 小时
 距预计考试：${days(t,EXAM)} 天
-
-■ 英语二词汇（核心 30 List）
-${wp.started?`当前：第 ${wp.round} 轮 · 今日 List ${wp.list}（${(S.words[wp.list]||0)>=wp.round?'已完成':'进行中'}）
-本轮进度：${wordRoundDone(wp.round)}/${WORD_TOTAL_LISTS} List`:'尚未开始'}`;
+`;
   if(navigator.clipboard){
     navigator.clipboard.writeText(txt).then(()=>toast('报告已复制')).catch(()=>{ showModal(`<h3>学习进度报告</h3><div class="rep-b">${esc(txt)}</div><button class="btn pri" style="margin-top:12px" onclick="closeModal()">关闭</button>`); });
   } else {
@@ -1292,13 +1073,13 @@ ${wp.started?`当前：第 ${wp.round} 轮 · 今日 List ${wp.list}（${(S.word
 function resetAll(){
   showModal(`<h3>确认清空？</h3>
     <div style="font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:16px">
-      将清除全部打卡记录、考点勾选、学习时长和背单词进度，且无法恢复。</div>
+      将清除全部打卡记录、考点勾选和学习时长，且无法恢复。</div>
     <div class="row2"><button class="btn" onclick="closeModal()">取消</button>
     <button class="btn dg" onclick="doReset()">确认清空</button></div>`);
 }
 function doReset(){
   S = defaults(); save(); closeModal();
-  renderToday(); renderWeeks(); renderWords(); renderChapters(); renderStats(); renderSet();
+  renderToday(); renderWeeks(); renderChapters(); renderStats(); renderSet();
   toast('已清空');
 }
 
@@ -1320,7 +1101,6 @@ function toast(m){
 const NAVS = [
   {id:'today',   t:'今日', ic:'<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>'},
   {id:'weeks',   t:'计划', ic:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>'},
-  {id:'words',   t:'单词', ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M3 8h4M3 12h4M3 16h4M12 8h6M12 12h6M12 16h4"/>'},
   {id:'chapters',t:'考点', ic:'<path d="M4 5a2 2 0 012-2h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M9 7h6M9 11h6M9 15h3"/>'},
   {id:'stats',   t:'数据', ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
   {id:'set',     t:'设置', ic:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1A1.6 1.6 0 007 19.4l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 003 13.9H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 7L4.5 7a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 0010 3.1V3a2 2 0 114 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1.3z"/>'}
@@ -1341,7 +1121,6 @@ function go(p){
   document.querySelector(`.nv[data-p="${p}"]`)?.classList.add('on');
   if(p==='today') renderToday();
   if(p==='weeks') renderWeeks();
-  if(p==='words') renderWords();
   if(p==='chapters') renderChapters();
   if(p==='stats') renderStats();
   if(p==='set') renderSet();
@@ -1362,7 +1141,6 @@ document.addEventListener('click', e => {
 renderNav();
 renderToday();
 renderWeeks();
-renderWords();
 renderChapters();
 renderStats();
 renderSet();

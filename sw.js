@@ -1,5 +1,5 @@
 /* 备考 App Service Worker：预缓存 + 缓存优先，装好后断网也能打开 */
-const CACHE = 'beikao-gh-v6';
+const CACHE = 'beikao-gh-v7';
 const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
